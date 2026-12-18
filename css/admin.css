@@ -1,0 +1,242 @@
+/* Admin Panel Styles extracted from admin_panel.php */
+
+/* === Layout Containers === */
+.admin-panel-greeting-block {
+    max-width: 1200px;
+    margin: 40px auto 0 auto;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+    border: 1px solid #EDF0F0;
+    padding: 32px 40px 18px 40px;
+    position: relative;
+    margin-bottom: 20px;
+}
+.admin-panel-wrapper {
+    width: 1200px;
+    margin: 0 auto 40px auto;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+    display: flex;
+    min-height: 600px;
+    border: 1px solid #EDF0F0;
+    overflow-x: auto;
+}
+.admin-menu {
+    width: 240px;
+    background: #F6F7F7;
+    border-right: 1px solid #e9ecef;
+    border-radius: 15px 0 0 15px;
+    padding: 30px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.admin-menu a {
+    display: block;
+    padding: 14px 30px;
+    color: #17B198;
+    font-weight: 700;
+    font-size: 16px;
+    border-left: 4px solid transparent;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.admin-menu a.active, .admin-menu a:hover {
+    background: #e9ecef;
+    border-left: 4px solid #17B198;
+    color: #13917c;
+}
+.admin-content {
+    flex: 1;
+    padding: 40px 50px;
+    background: #fff;
+}
+
+/* === Typography === */
+.admin-panel-title {
+    font-size: 2em;
+    color: #4D5766;
+    margin-bottom: 20px;
+}
+.admin-panel-greeting {
+    color: #747D8C;
+    margin-bottom: 30px;
+}
+.admin-tip {
+    background: #F6F7F7;
+    border-left: 4px solid #17B198;
+    padding: 10px 18px;
+    margin-bottom: 25px;
+    color: #4D5766;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+/* === Admin Table === */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.admin-table th, .admin-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e9ecef;
+    text-align: left;
+}
+.admin-table th {
+    background: #F6F7F7;
+    color: #17B198;
+    font-weight: 700;
+}
+.admin-table tr:last-child td { border-bottom: none; }
+
+/* === Buttons === */
+.admin-btn {
+    display: inline-block;
+    padding: 7px 18px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 14px;
+    border: none;
+    background: #17B198;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-right: 7px;
+    margin-bottom: 3px;
+}
+.admin-btn:hover { background: #13917c; }
+.admin-btn--danger { background: #e74c3c; }
+.admin-btn--danger:hover { background: #c0392b; }
+.admin-btn--success { background: #27ae60; }
+.admin-btn--success:hover { background: #20884c; }
+.admin-btn--icon {
+    background: none;
+    color: #17B198;
+    border: none;
+    font-size: 18px;
+    padding: 4px 8px;
+    vertical-align: middle;
+}
+.admin-btn--icon:hover { color: #13917c; background: #e9ecef; }
+
+/* === Forms === */
+.admin-form {
+    background: #F6F7F7;
+    padding: 18px 22px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+}
+.admin-form label {
+    font-weight: 600;
+    color: #4D5766;
+    margin-bottom: 6px;
+    display: block;
+}
+.admin-form input, .admin-form select, .admin-form textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #DDE2E8;
+    border-radius: 6px;
+    background: #fff;
+    margin-bottom: 14px;
+    font-size: 15px;
+    color: #4D5766;
+}
+.admin-form input:focus, .admin-form select:focus, .admin-form textarea:focus {
+    outline: none;
+    border-color: #17B198;
+    background: #F3FBFA;
+}
+
+/* === Mobile Adaptation === */
+@media (max-width: 1250px) {
+    .admin-panel-greeting-block { width: 100vw; padding: 18px 10px 10px 10px; }
+    .admin-panel-greeting-block .admin-panel-title { font-size: 1.3em; }
+    .admin-panel-wrapper { width: 100vw; flex-direction: column; }
+    .admin-menu { width: 100%; flex-direction: row; border-radius: 15px 15px 0 0; border-right: none; border-bottom: 1px solid #e9ecef; }
+    .admin-menu a { padding: 12px 10px; font-size: 15px; border-left: none; border-bottom: 4px solid transparent; }
+    .admin-menu a.active, .admin-menu a:hover { border-left: none; border-bottom: 4px solid #17B198; }
+    .admin-content { padding: 30px 10px; }
+}
+
+/* === Mobile Table Adaptation === */
+@media (max-width: 768px) {
+    .admin-table thead { display: none; }
+    .admin-table, .admin-table tbody, .admin-table tr, .admin-table td { display: block; width: 100%; }
+    .admin-table tr { margin-bottom: 15px; border: 1px solid #e9ecef; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .admin-table td { text-align: right; padding-left: 50%; position: relative; border-bottom: 1px solid #f1f1f1; }
+    .admin-table td:last-child { border-bottom: none; }
+    .admin-table td::before { content: attr(data-label); position: absolute; left: 15px; width: calc(50% - 30px); text-align: left; font-weight: 700; color: #17B198; }
+}
+
+/* === Tab visibility === */
+.admin-section { display: none; }
+.admin-section.active { display: block; }
+
+/* ==================== DARK MODE OVERRIDES ==================== */
+
+body.dark-mode .admin-panel-greeting-block,
+body.dark-mode .admin-panel-wrapper,
+body.dark-mode .admin-panel-wrapper .admin-content,
+body.dark-mode .admin-table,
+body.dark-mode .admin-form {
+    background-color: var(--surface-color, #373737);
+    border-color: var(--border-color, #4f4f4f);
+    color: #303030;
+}
+body.dark-mode .admin-menu {
+    background-color: var(--bg-color, #232323);
+    border-color: var(--border-color, #4f4f4f);
+}
+body.dark-mode .admin-menu a { color: var(--link-color, #58c6b4); }
+body.dark-mode .admin-menu a.active,
+body.dark-mode .admin-menu a:hover { background: #2c2c2c; border-color: var(--link-color, #58c6b4); color: var(--link-hover-color, #88e0d2); }
+body.dark-mode .admin-table th { background: #2c2c2c; color: var(--link-color, #58c6b4); }
+body.dark-mode .admin-btn { background: #585858; }
+body.dark-mode .admin-btn:hover { background: #3aa597; }
+body.dark-mode .admin-btn--danger { background: #af4444; }
+body.dark-mode .admin-btn--danger:hover { background: #9a3838; }
+body.dark-mode .admin-form input,
+body.dark-mode .admin-form select,
+body.dark-mode .admin-form textarea {
+    background: var(--input-bg, #333);
+    border-color: var(--input-border, #555);
+    color: var(--text-color, #f0f0f0);
+}
+body.dark-mode .admin-form input:focus,
+body.dark-mode .admin-form select:focus,
+body.dark-mode .admin-form textarea:focus {
+    border-color: var(--link-color, #58c6b4);
+    box-shadow: 0 0 5px rgba(88,198,180,0.5);
+}
+
+/* ==================== DARK MODE ADDITIONS ==================== */
+body.dark-mode .admin-panel-title,
+body.dark-mode .admin-section h2,
+body.dark-mode .admin-panel-greeting,
+body.dark-mode .admin-form label,
+body.dark-mode .admin-section p {
+    color: var(--text-color, #f0f0f0);
+}
+body.dark-mode .admin-tip {
+    background-color: #2c2c2c;
+    border-left-color: var(--link-color, #58c6b4);
+    color: var(--text-color, #f0f0f0);
+}
+body.dark-mode .admin-btn--icon {
+    color: #58c6b4b0;
+}
+body.dark-mode .admin-btn--icon:hover {
+    background: #2c2c2c;
+}
+body.dark-mode .admin-table td {
+    color: var(--text-color, #f0f0f0);
+    border-color: var(--border-color, #4f4f4f);
+} 

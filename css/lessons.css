@@ -1,0 +1,1432 @@
+/* css/lessons.css */
+
+/* --- Переменные (можно вынести в глобальный файл) --- */
+:root {
+    --lesson-primary-color: #17B198; /* Основной зеленый */
+    --lesson-primary-dark: #13917c;
+    --lesson-secondary-color: #4D5766; /* Темно-серый текст */
+    --lesson-light-gray: #f8f9fa; /* Очень светлый фон */
+    --lesson-medium-gray: #e9ecef; /* Светло-серый для рамок, фона */
+    --lesson-dark-gray: #747D8C; /* Второстепенный текст */
+    --lesson-text-color: #4D5766;
+    --lesson-card-bg: #ffffff;
+    --lesson-card-border: #EDF0F0;
+    --lesson-input-border: #DDE2E8;
+    --lesson-input-bg: #F6F7F7;
+    --lesson-link-color: #17B198;
+    --lesson-completed-color: #17B198; /* Цвет для "пройденных" элементов */
+    --lesson-locked-color: #b0bec5; /* Цвет для заблокированных элементов */
+    --lesson-error-color: #721c24; /* Цвет текста ошибки */
+    --lesson-error-bg: #f8d7da; /* Фон ошибки */
+    --lesson-error-border: #f5c6cb; /* Рамка ошибки */
+}
+
+/* ==================== DARK MODE OVERRIDES ==================== */
+
+body.dark-mode {
+    --lesson-light-gray: #2c2c2c;
+    --lesson-medium-gray: #4f4f4f;
+    --lesson-dark-gray: #a0a0a0;
+    --lesson-text-color: #f0f0f0;
+    --lesson-card-bg: #373737;
+    --lesson-card-border: #4f4f4f;
+    --lesson-input-border: #4f4f4f;
+    --lesson-input-bg: #2c2c2c;
+    --lesson-link-color: #58c6b4;
+    --lesson-completed-color: #58c6b4;
+    --lesson-locked-color: #777;
+}
+
+.dark-mode .subjects-page-content,
+.dark-mode .lessons-page-content,
+.dark-mode .lesson-page-content {
+    color: var(--lesson-text-color);
+}
+
+.dark-mode .subjects-page-content h1,
+.dark-mode .lessons-page-content h1,
+.dark-mode .lesson-page-content h1 {
+    color: var(--lesson-text-color);
+    border-bottom-color: var(--lesson-medium-gray);
+}
+
+.dark-mode .lesson-search-bar input[type="text"] {
+    background-color: var(--lesson-card-bg);
+    border-color: var(--lesson-card-border);
+    color: var(--lesson-text-color);
+}
+.dark-mode .lesson-search-bar input[type="text"]:focus {
+    border-color: var(--lesson-link-color);
+    box-shadow: 0 0 0 3px rgba(88,198,180,0.3);
+}
+.dark-mode .lesson-search-bar button {
+    background-color: var(--lesson-link-color);
+}
+.dark-mode .lesson-search-bar button:hover {
+    background-color: #3aa597;
+}
+
+.dark-mode .subject-card,
+.dark-mode .lesson-item,
+.dark-mode .test-block,
+.dark-mode .lesson-note-textarea,
+.dark-mode .lesson-note-save-btn,
+.dark-mode .test-result-container {
+    background-color: var(--lesson-card-bg);
+    border-color: var(--lesson-card-border);
+}
+
+.dark-mode .subject-card:hover,
+.dark-mode .lesson-item:hover,
+.dark-mode .test-block:hover {
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+
+.dark-mode .lesson-item__title,
+.dark-mode .subject-card__title,
+.dark-mode .test-block__title {
+    color: var(--lesson-text-color);
+}
+
+.dark-mode .lesson-item__order,
+.dark-mode .subject-card__description,
+.dark-mode .progress-text,
+.dark-mode .lesson-item__username,
+.dark-mode .lesson-dark-text,
+.dark-mode .lesson-content-text,
+.dark-mode .lesson-navigation a {
+    color: var(--lesson-dark-gray);
+}
+
+.dark-mode .lesson-item--completed .lesson-item__title {
+    color: var(--lesson-completed-color);
+}
+
+.dark-mode .lesson-item--completed {
+    border-color: var(--lesson-completed-color);
+}
+
+.dark-mode .progress-bar-container {
+    background-color: var(--lesson-medium-gray);
+}
+
+.dark-mode .progress-bar {
+    background-color: var(--lesson-link-color);
+}
+
+.dark-mode .lesson-navigation a.btn-primary {
+    background-color: var(--lesson-link-color);
+    border-color: var(--lesson-link-color);
+    color: #fff;
+}
+.dark-mode .lesson-navigation a.btn-primary:hover {
+    background-color: #3aa597;
+}
+
+.dark-mode .lesson-navigation a.btn-secondary {
+    background-color: #4a4a4a;
+    color: var(--lesson-text-color);
+    border-color: var(--lesson-card-border);
+}
+
+.dark-mode .lesson-notes-panel {
+    background-color: var(--lesson-light-gray);
+}
+
+.dark-mode .lesson-note-textarea {
+    background-color: var(--lesson-input-bg);
+    border-color: var(--lesson-input-border);
+    color: var(--lesson-text-color);
+}
+
+.dark-mode .rating-stars label {
+    color: var(--lesson-medium-gray);
+}
+.dark-mode .rating-stars input[type="radio"]:checked ~ label {
+    color: #ffd700;
+}
+
+.dark-mode .toast-notification {
+    background-color: var(--lesson-card-bg);
+    color: var(--lesson-text-color);
+    border-color: var(--lesson-card-border);
+}
+
+/* --- Общие стили для контентных блоков --- */
+/* Предполагается, что PHP файлы вставляются в <main> или <div class="main-content"> */
+.subjects-page-content,
+.lessons-page-content,
+.lesson-page-content {
+    max-width: 1100px; /* Ограничиваем ширину контента */
+    margin: 30px auto; /* Центрируем и добавляем отступы */
+    padding: 20px 30px;
+    box-sizing: border-box;
+    min-height: 65vh; /* << ИСПРАВЛЕНИЕ: Прижимаем футер книзу */
+}
+
+
+.site-footer-bottom {
+    background-color: #FFFFFF;
+    padding-top: 40px;
+    color: #979DA8; /* Footer text color */
+    font-size: 14px;
+    border-top: 1px solid #eee;
+    margin-top: auto; /* Push footer to bottom */
+    flex-shrink: 0; /* Футер не должен сжиматься */
+    margin-top: 6%; /* Это "прижмет" футер книзу, если контента мало */
+}
+
+/* Общие стили заголовков */
+.subjects-page-content h1,
+.lessons-page-content h1,
+.lesson-page-content h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--lesson-secondary-color);
+    margin: 0 0 35px 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--lesson-medium-gray);
+    text-align: center;
+}
+
+/* --- Стили для zadaniya.php (Список предметов) --- */
+
+/* Поиск уроков */
+.lesson-search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 35px;
+    max-width: 600px; /* Ограничим ширину поиска */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.lesson-search-bar input[type="text"] {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: 1px solid var(--lesson-input-border);
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: var(--lesson-card-bg);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.lesson-search-bar input[type="text"]:focus {
+     outline: none;
+     border-color: var(--lesson-primary-color);
+     box-shadow: 0 0 0 3px rgba(23, 177, 152, 0.15);
+}
+
+.lesson-search-bar button {
+    padding: 10px 20px;
+    background-color: var(--lesson-primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.lesson-search-bar button:hover {
+    background-color: var(--lesson-primary-dark);
+}
+
+#lessonSearchResults { /* Контейнер для результатов поиска */
+    margin-bottom: 30px;
+    /* Стили для найденных уроков будут добавлены позже с JS */
+}
+
+/* Сетка предметов - ОБНОВЛЕННЫЕ СТИЛИ */
+.subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); /* Адаптивность: ~2 в ряд */
+    gap: 30px;
+}
+
+.subject-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--lesson-card-bg); /* Фон нужен, чтобы перекрыть фото */
+    border-radius: 16px; /* Общее скругление */
+    border: 1px solid var(--lesson-card-border);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+    text-decoration: none;
+    color: var(--lesson-text-color);
+    overflow: visible; /* Важно для "наложения" контента */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative; /* Для z-index контента */
+}
+.subject-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.subject-card__image-wrapper {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 16px 16px 0 0; /* Скругление только сверху! */
+}
+.subject-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.subject-card__content {
+    padding: 15px 25px 25px 25px; /* Уменьшен верхний padding */
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--lesson-card-bg); /* Фон контента */
+    border-radius: 0 0 16px 16px; /* Скругление только снизу! */
+    margin-top: -20px; /* Поднимаем блок контента */
+    position: relative;
+    z-index: 1; /* Чтобы был над фото */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06); /* Тень для блока контента */
+}
+
+.subject-card__title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 8px 0; /* Уменьшен отступ */
+    color: var(--lesson-secondary-color);
+}
+.subject-card__description {
+    font-size: 13px; /* Уменьшен шрифт */
+    color: var(--lesson-dark-gray); /* Серый цвет */
+    line-height: 1.5;
+    margin-bottom: 15px; /* Уменьшен отступ */
+    flex-grow: 1;
+}
+
+.subject-card__progress {
+    margin-top: auto;
+}
+.progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background-color: var(--lesson-medium-gray);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+.progress-bar {
+    height: 100%;
+    background-color: var(--lesson-primary-color);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+.progress-text {
+    font-size: 13px;
+    color: var(--lesson-dark-gray);
+    text-align: right;
+}
+
+
+/* --- Стили для lessons.php (Список уроков) --- */
+
+.breadcrumbs {
+    font-size: 14px;
+    color: var(--lesson-dark-gray);
+    margin-bottom: 25px;
+}
+.breadcrumbs a {
+    color: var(--lesson-link-color);
+    text-decoration: none;
+}
+.breadcrumbs a:hover {
+    text-decoration: underline;
+}
+
+.lessons-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 40px 0;
+}
+
+.lesson-item {
+    background-color: var(--lesson-card-bg);
+    border: 1px solid var(--lesson-card-border);
+    border-radius: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    transition: box-shadow 0.2s ease;
+}
+.lesson-item:hover {
+     box-shadow: 0 4px 10px rgba(0,0,0,0.07);
+}
+
+.lesson-item__link {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    padding: 18px 20px;
+    text-decoration: none;
+    color: var(--lesson-text-color);
+    gap: 15px;
+}
+
+.lesson-item__order {
+    font-weight: 700;
+    color: var(--lesson-dark-gray);
+    font-size: 14px;
+    flex-shrink: 0;
+    min-width: 50px;
+}
+
+.lesson-item__title {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.lesson-item__status { /* Контейнер для галочки и сердечка */
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Увеличим расстояние между иконками */
+}
+
+.lesson-item__status img { /* Галочка */
+    width: 22px;
+    height: 22px;
+}
+
+.lesson-item--completed {
+    background-color: #f7fffb; /* Легкий фон для пройденных */
+    border-left: 4px solid var(--lesson-completed-color);
+}
+.lesson-item--completed .lesson-item__title {
+    color: var(--lesson-secondary-color); /* Можно оставить стандартным или сделать темнее */
+}
+
+/* Блок теста */
+.test-block {
+    background-color: var(--lesson-input-bg);
+    border: 1px solid var(--lesson-card-border);
+    border-radius: 12px;
+    padding: 25px 30px;
+    margin-top: 30px;
+    text-align: center;
+}
+.test-block__title {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 15px 0;
+    color: var(--lesson-secondary-color);
+}
+.test-block p {
+    font-size: 15px;
+    color: var(--lesson-text-color);
+    margin-bottom: 20px;
+}
+.test-block__locked-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--lesson-dark-gray);
+    font-size: 15px;
+}
+.test-block__locked-message img {
+    width: 18px;
+    height: 18px;
+    opacity: 0.7;
+}
+
+/* Кнопки в блоке теста */
+.test-block__button {
+    display: inline-block;
+    padding: 10px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.test-block__button--start {
+    background-color: var(--lesson-primary-color);
+    color: white;
+}
+.test-block__button--start:hover {
+    background-color: var(--lesson-primary-dark);
+    box-shadow: 0 4px 10px rgba(23, 177, 152, 0.2);
+}
+.test-block__button--disabled {
+    background-color: var(--lesson-medium-gray);
+    color: var(--lesson-dark-gray);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Кнопки навигации (Назад) */
+.navigation-buttons {
+    margin-top: 40px;
+    text-align: center;
+}
+.nav-button {
+    display: inline-block;
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid var(--lesson-input-border);
+    background-color: var(--lesson-card-bg);
+    color: var(--lesson-secondary-color);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.nav-button:hover {
+    background-color: var(--lesson-input-bg);
+    border-color: var(--lesson-dark-gray);
+}
+
+
+/* --- Стили для lesson.php (Страница урока) --- */
+
+.lesson-image-container {
+    margin-bottom: 30px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.lesson-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+/* --- Стили для контента урока --- */
+.lesson-content-text {
+    font-size: 17px; /* Базовый размер шрифта для урока */
+    line-height: 1.8; /* Увеличенный межстрочный интервал для читаемости */
+    color: var(--lesson-text-color, #4D5766);
+    text-align: justify; /* Выравнивание текста по ширине для аккуратного вида */
+    -webkit-hyphens: auto; /* Автоматические переносы для Chrome/Safari */
+    -ms-hyphens: auto; /* Автоматические переносы для IE/Edge */
+    hyphens: auto; /* Стандартные автоматические переносы */
+}
+
+/* Управляем отступами между абзацами, созданными из <p> */
+.lesson-content-text p {
+    margin-top: 0;
+    margin-bottom: 1.2em; /* Расстояние между абзацами */
+}
+
+/* Убираем отступ у последнего абзаца, чтобы он не создавал лишнего пространства внизу */
+.lesson-content-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* Блок действий под уроком */
+.lesson-actions {
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid var(--lesson-medium-gray);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.action-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.action-button--back {
+    background-color: var(--lesson-card-bg);
+    color: var(--lesson-secondary-color);
+    border-color: var(--lesson-input-border);
+}
+.action-button--back:hover {
+    background-color: var(--lesson-input-bg);
+    border-color: var(--lesson-dark-gray);
+}
+.action-button--complete {
+    background-color: var(--lesson-primary-color);
+    color: white;
+    border-color: var(--lesson-primary-color);
+}
+.action-button--complete:hover {
+    background-color: var(--lesson-primary-dark);
+    border-color: var(--lesson-primary-dark);
+    box-shadow: 0 4px 10px rgba(23, 177, 152, 0.2);
+}
+.action-button--complete:disabled {
+     background-color: var(--lesson-dark-gray);
+     border-color: var(--lesson-dark-gray);
+     cursor: wait;
+     opacity: 0.8;
+}
+
+.action-button--completed-info {
+    background-color: var(--lesson-input-bg);
+    color: var(--lesson-completed-color);
+    border-color: var(--lesson-medium-gray);
+    cursor: default;
+    font-weight: 600;
+    padding: 10px 25px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+}
+
+
+/* --- Общие элементы --- */
+.error-message { /* Сообщение об ошибке */
+    background-color: var(--lesson-error-bg);
+    color: var(--lesson-error-color);
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    border: 1px solid var(--lesson-error-border);
+}
+
+/* --- Адаптивность --- */
+@media (max-width: 992px) {
+    .subjects-page-content,
+    .lessons-page-content,
+    .lesson-page-content {
+        padding: 20px;
+    }
+
+    .subjects-grid {
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .subjects-page-content,
+    .lessons-page-content,
+    .lesson-page-content {
+        padding: 15px 20px;
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+    .subjects-page-content h1,
+    .lessons-page-content h1,
+    .lesson-page-content h1 {
+        font-size: 24px;
+        margin-bottom: 25px;
+    }
+    .subjects-grid {
+        grid-template-columns: 1fr; /* Одна колонка */
+        gap: 20px;
+    }
+     .lesson-item__link { padding: 15px; flex-direction: column; align-items: flex-start; gap: 10px; }
+     .lesson-item__title { font-size: 16px; }
+     .lesson-item__order { display: none; }
+     .lesson-actions { flex-direction: column; align-items: stretch; }
+     .action-button { width: 100%; text-align: center; justify-content: center; }
+     .lesson-content-text { font-size: 16px; }
+}
+
+@media (max-width: 480px) {
+     .subjects-page-content,
+    .lessons-page-content,
+    .lesson-page-content {
+        padding: 10px 15px;
+    }
+     .subjects-page-content h1,
+    .lessons-page-content h1,
+    .lesson-page-content h1 {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+     .lesson-search-bar { flex-direction: column; gap: 8px; }
+     .subject-card__content { padding: 15px; margin-top: -15px; } /* Уменьшаем наложение */
+     .subject-card__title { font-size: 18px; }
+     .subject-card__description { font-size: 12px; margin-bottom: 10px;}
+     .progress-text { font-size: 11px; }
+      .lesson-item__link { gap: 10px; }
+     .lesson-item__title { font-size: 15px; }
+     .lesson-item__order { font-size: 12px; min-width: 30px;}
+      .test-block { padding: 20px; }
+      .test-block__title { font-size: 17px;}
+       .test-block p, .test-block__locked-message { font-size: 14px; }
+       .test-block__button { padding: 10px 20px; font-size: 15px; }
+       .lesson-content-text { font-size: 15px; line-height: 1.7; }
+}
+
+/* --- Обновите этот блок в css/lessons.css --- */
+
+/* --- Стили для результатов поиска (в zadaniya.php) ОБНОВЛЕННЫЕ --- */
+
+.search-results-container {
+    margin-bottom: 30px;
+    /* Убираем фон и рамку с контейнера */
+    border-radius: 10px;
+    display: none; /* Скрыт по умолчанию */
+    max-width: 800px; /* Можно сделать шире, чем поиск */
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0; /* Без внутренних отступов */
+}
+
+.search-results__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.search-results__item {
+    /* Стили похожие на .lesson-item */
+    background-color: var(--lesson-card-bg);
+    border: 1px solid var(--lesson-card-border);
+    border-radius: 10px;
+    margin-bottom: 15px;
+    display: flex; /* Чтобы ссылка растянулась */
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+ .search-results__item:hover {
+     box-shadow: 0 4px 10px rgba(0,0,0,0.07);
+     border-color: var(--lesson-medium-gray); /* Легкое выделение рамкой */
+ }
+
+.search-results__link {
+    flex-grow: 1; /* Ссылка занимает всю карточку */
+    display: flex;
+    justify-content: space-between; /* Разносим текст и стрелку */
+    align-items: center;
+    padding: 15px 20px; /* Внутренние отступы */
+    text-decoration: none;
+    color: var(--lesson-text-color);
+    border-radius: 10px; /* Для согласованности */
+    gap: 15px; /* Отступ между текстом и стрелкой */
+}
+.search-results__link:hover {
+    /* Убираем стандартное поведение ссылки */
+    background-color: transparent;
+    text-decoration: none;
+}
+
+/* Контейнер для текста внутри ссылки */
+.search-results__text-content {
+    flex-grow: 1; /* Занимает доступное место */
+}
+
+.search-results__title {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--lesson-secondary-color);
+    display: block;
+    margin-bottom: 2px;
+}
+/* Выделяем совпадение жирным (потребует JS или PHP для добавления тегов <strong>) */
+/* .search-results__title strong { color: var(--lesson-primary-color); } */
+
+.search-results__subject {
+    font-size: 13px;
+    color: var(--lesson-dark-gray);
+}
+
+/* Иконка-стрелка справа */
+ .search-results__link::after {
+     content: '→'; /* Стрелка */
+     font-size: 22px;
+     font-weight: bold;
+     color: var(--lesson-primary-color);
+     flex-shrink: 0; /* Не сжимать стрелку */
+     transition: transform 0.2s ease;
+ }
+  .search-results__item:hover .search-results__link::after {
+      transform: translateX(5px); /* Сдвиг стрелки при наведении на весь элемент */
+  }
+
+
+/* Сообщения внутри контейнера результатов */
+.search-results__message {
+    text-align: center;
+    color: var(--lesson-dark-gray);
+    font-size: 15px;
+    margin: 0;
+    padding: 25px; /* Отступы для сообщений */
+    background-color: var(--lesson-input-bg); /* Фон для сообщений */
+    border-radius: 10px;
+    border: 1px solid var(--lesson-card-border);
+}
+.search-results__message--error {
+    color: var(--lesson-error-color);
+    font-weight: bold;
+    background-color: var(--lesson-error-bg);
+    border-color: var(--lesson-error-border);
+}
+
+/* Адаптивность для результатов поиска */
+ @media (max-width: 480px) {
+     .search-results__link { padding: 12px 15px; gap: 10px;}
+     .search-results__title { font-size: 15px; }
+     .search-results__subject { font-size: 12px; }
+      .search-results__link::after { font-size: 20px; }
+ }
+
+ /* --- Стили для test.php --- */
+
+ .test-page-content {
+    max-width: 800px; /* Задаем максимальную ширину для контента теста */
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 15px; /* Небольшие отступы по бокам */
+    padding-right: 15px;
+}
+.test-description {
+    text-align: center;
+    font-size: 16px;
+    color: var(--lesson-dark-gray);
+    margin: -15px auto 30px auto;
+    max-width: 90%; /* Ограничиваем ширину */
+    line-height: 1.6;
+}
+
+.test-form {
+    max-width: 700px; /* Макс. ширина самой формы */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.test-question-block {
+    /* Стили остаются прежними */
+    background-color: var(--lesson-card-bg);
+    border: 1px solid var(--lesson-card-border);
+    border-radius: 12px;
+    padding: 20px 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.test-question__number {
+   font-size: 13px;
+   font-weight: 700;
+   color: var(--lesson-primary-color);
+   margin: 0 0 10px 0;
+}
+
+.test-question__text {
+   font-size: 17px;
+   font-weight: 600;
+   color: var(--lesson-secondary-color);
+   margin: 0 0 20px 0;
+   line-height: 1.5;
+}
+
+.test-answers {
+   display: flex;
+   flex-direction: column;
+   gap: 12px; /* Расстояние между вариантами */
+}
+
+.test-answer__label {
+   display: block; /* Чтобы занимала всю ширину */
+   background-color: var(--lesson-input-bg);
+   border: 1px solid var(--lesson-input-border);
+   border-radius: 8px;
+   padding: 12px 18px;
+   cursor: pointer;
+   transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.1s ease;
+   position: relative; /* Для позиционирования radio */
+}
+.test-answer__label:hover {
+   background-color: var(--lesson-medium-gray);
+   border-color: #ccc;
+}
+/* Стиль при выборе ответа */
+.test-answer__label input[type="radio"]:checked + .test-answer__text {
+    font-weight: 600;
+    color: var(--lesson-primary-dark);
+}
+.test-answer__label input[type="radio"]:checked {
+    /* Стилизация самого radio-button (сложно, часто прячут и стилизуют span) */
+}
+/* Можно скрыть стандартный radio и стилизовать span */
+.test-answer__label input[type="radio"] {
+    margin-right: 10px;
+    vertical-align: middle; /* Выравнивание */
+    width: 16px;
+    height: 16px;
+    accent-color: var(--lesson-primary-color); /* Современный способ изменить цвет */
+}
+
+
+.test-answer__text {
+   font-size: 16px;
+   vertical-align: middle;
+}
+
+.test-submit-section {
+   text-align: center;
+   margin-top: 30px;
+}
+
+.test-submit-button {
+   /* Используем стили .action-button--complete */
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+   padding: 12px 35px; /* Крупнее кнопка */
+   border-radius: 8px;
+   font-size: 16px;
+   font-weight: 700;
+   cursor: pointer;
+   text-decoration: none;
+   border: 1px solid transparent;
+   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+   background-color: var(--lesson-primary-color);
+   color: white;
+   border-color: var(--lesson-primary-color);
+}
+.test-submit-button:hover {
+   background-color: var(--lesson-primary-dark);
+   border-color: var(--lesson-primary-dark);
+   box-shadow: 0 4px 10px rgba(23, 177, 152, 0.2);
+}
+.test-submit-button:disabled {
+    background-color: var(--lesson-dark-gray);
+    border-color: var(--lesson-dark-gray);
+    cursor: wait;
+    opacity: 0.8;
+}
+
+/* Блок результатов */
+.test-result-container {
+    max-width: 700px; /* Такая же ширина, как у формы */
+    margin-left: auto;
+    margin-right: auto;
+    background-color: var(--lesson-card-bg);
+    border: 1px solid var(--lesson-card-border);
+    border-radius: 12px;
+    padding: 30px;
+    margin-top: 30px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    display: none; /* По умолчанию скрыт */
+}
+.test-result-container h2 {
+   font-size: 22px;
+   color: var(--lesson-secondary-color);
+   margin: 0 0 15px 0;
+}
+.test-result__summary {
+   font-size: 18px;
+   margin-bottom: 20px;
+}
+.test-result__summary strong {
+    color: var(--lesson-primary-dark);
+    font-size: 20px;
+}
+
+/* Кнопки навигации внизу страницы - центрируем */
+.test-page-content .navigation-buttons {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.test-result__feedback {
+    font-size: 16px;
+    font-weight: 600;
+    padding: 10px 15px;
+    border-radius: 8px;
+    display: inline-block; /* Чтобы фон был по размеру текста */
+}
+.test-result__feedback--good {
+    background-color: var(--lesson-success-bg);
+    color: var(--lesson-success-color);
+}
+.test-result__feedback--medium {
+    background-color: #fff3cd; /* Желтоватый */
+    color: #856404;
+}
+.test-result__feedback--bad {
+     background-color: var(--lesson-error-bg);
+    color: var(--lesson-error-color);
+}
+
+/* Адаптивность для теста */
+@media (max-width: 768px) {
+   .test-question-block { padding: 15px 20px; }
+   .test-question__text { font-size: 16px; }
+   .test-answer__label { padding: 10px 15px; }
+   .test-answer__text { font-size: 15px; }
+    .test-result-container { padding: 25px; }
+    .test-result-container h2 { font-size: 20px; }
+     .test-result__summary { font-size: 16px; }
+     .test-result__summary strong { font-size: 18px; }
+     .test-result__feedback { font-size: 15px; }
+}
+@media (max-width: 480px) {
+    .test-question-block { padding: 15px; }
+    .test-question__text { font-size: 15px; }
+    .test-answer__text { font-size: 14px; }
+    .test-answer__label input[type="radio"] { width: 14px; height: 14px; margin-right: 8px;}
+    .test-submit-button { padding: 10px 25px; font-size: 15px;}
+}
+
+/* css/lessons.css - Добавления для блока теста в lessons.php */
+
+.test-block__last-result {
+    font-size: 15px;
+    color: #7c7c7c;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: var(--lesson-medium-gray); /* Фон для выделения */
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+.test-block__last-result strong {
+    font-weight: 700;
+    color: var(--lesson-primary-dark);
+}
+.test-block__attempt-date {
+    font-size: 13px;
+    color: var(--lesson-dark-gray);
+    margin-left: 5px;
+}
+
+/* ================================================ */
+/* === СТИЛИ, ПЕРЕНЕСЕННЫЕ ИЗ ФАЙЛА LESSON.PHP === */
+/* ================================================ */
+
+
+/* --- Общие улучшения --- */
+.lesson-page-content {
+    padding-bottom: 40px; /* Больше места внизу */
+}
+/*
+   ПРИМЕЧАНИЕ: Это правило дополнит уже существующее правило .lesson-page-content,
+   добавив нижний отступ, что является корректным поведением.
+*/
+
+/* --- Заголовок --- */
+.lesson-header h1 {
+    font-size: 2rem; /* Крупнее заголовок */
+    margin-bottom: 25px;
+    color: var(--secondary-color, #4D5766);
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+/* --- Интерактивная панель --- */
+.lesson-interactive-bar {
+    display: flex;
+    flex-wrap: wrap; /* Перенос на мобильных */
+    align-items: center;
+    gap: 12px 20px; /* Чуть уменьшим горизонтальный отступ */
+    padding: 20px 0;
+    margin-top: 30px;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+/* Общие стили для КРУГЛЫХ иконочных кнопок в панели (Избранное, Заметки) */
+.lesson-interactive-bar .action-button {
+    background: none;
+    border: 1px solid transparent; /* Добавляем прозрачную рамку для стабильности */
+    padding: 0; /* Убираем внутренний отступ */
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%; /* Круглая область клика */
+    width: 36px; /* Чуть меньше */
+    height: 36px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    vertical-align: middle; /* Для лучшего выравнивания с текстом */
+}
+.lesson-interactive-bar .action-button:hover {
+     background-color: #f1f3f5; /* Легкий фон при наведении */
+     border-color: #e0e0e0; /* Слегка видимая рамка при наведении */
+     transform: scale(1.1);
+}
+.lesson-interactive-bar .action-button svg {
+    width: 20px; /* Стандартизируем размер иконок */
+    height: 20px;
+}
+
+/* Кнопка Избранное (сердце) */
+.action-button--favorite {
+    border: 1px solid #e0e0e0;
+    color: #adb5bd; /* Цвет контура по умолчанию */
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.action-button--favorite svg {
+    fill: none; /* По умолчанию контур */
+    stroke: currentColor; /* Цвет контура берется от кнопки */
+    stroke-width: 1.5; /* Стандартная толщина */
+    width: 17px;
+    height: 17px;
+    transform: translateY(1px); /* Смещение для центрирования */
+    vertical-align: middle;
+}
+.action-button--favorite:hover {
+    background-color: rgba(220, 53, 69, 0.05);
+    border-color: #f1aab1;
+    color: #dc3545; /* Контур становится красным */
+}
+.action-button--favorite.favorited {
+    background-color: #dc3545; /* Красный фон */
+    border-color: #dc3545; /* Красная рамка */
+    color: white; /* Цвет залитой иконки */
+}
+.action-button--favorite.favorited svg {
+    fill: currentColor; /* Заливка цветом кнопки (белым) */
+    stroke: none;
+    width: 17px;
+    height: 17px;
+    transform: translateY(1px);
+}
+.action-button--favorite.favorited:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+}
+
+/* Виджет рейтинга */
+.lesson-rating-widget {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: auto; /* Отодвигает кнопки справа */
+}
+.rating-stars {
+    display: inline-flex;
+    direction: rtl;
+}
+.rating-stars input[type="radio"] { display: none; }
+.rating-stars label {
+    font-size: 1.6rem;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    padding: 0 1px;
+}
+.rating-stars input[type="radio"]:checked ~ label,
+.rating-stars label:hover,
+.rating-stars label:hover ~ label {
+    color: #ffc107;
+}
+.rating-stars input[type="radio"]:checked + label:hover,
+.rating-stars input[type="radio"]:checked + label:hover ~ label {
+     color: #ffc107;
+}
+.rating-info {
+    font-size: 0.85rem;
+    color: #6c757d;
+    white-space: nowrap;
+}
+.rating-info strong { color: #333; }
+
+/* Статус/Кнопка "Пройдено" */
+.lesson-completion-status {
+    display: flex;
+    align-items: center;
+}
+.lesson-completion-status .action-button--completed-info,
+.lesson-completion-status .action-button--complete {
+     display: inline-flex;
+     align-items: center;
+     gap: 6px;
+     font-size: 0.9rem;
+     font-weight: 600;
+     padding: 8px 15px;
+     border-radius: 6px;
+     text-decoration: none;
+}
+.lesson-completion-status .action-button--completed-info {
+    background-color: #e9f7ec; /* Светло-зеленый фон */
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    cursor: default;
+}
+ .lesson-completion-status .action-button--complete {
+     background-color: var(--primary-color, #17B198);
+     color: white;
+     border: 1px solid transparent;
+     transition: background-color 0.2s ease;
+}
+ .lesson-completion-status .action-button--complete:hover {
+    background-color: var(--primary-color-dark, #13917c);
+ }
+ .lesson-completion-status .action-button--complete:disabled {
+     opacity: 0.6;
+     cursor: not-allowed;
+ }
+
+/* Кнопка Заметок */
+.action-button--notes-toggle {
+     border: 1px solid #e0e0e0; /* Серая рамка как у Избранного */
+     color: var(--secondary-color, #6c757d); /* Серый цвет иконки */
+}
+.action-button--notes-toggle svg {
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.5;
+}
+.action-button--notes-toggle:hover {
+     background-color: #f1f3f5; /* Легкий фон при наведении */
+     border-color: #cccccc; /* Рамка чуть темнее */
+     color: var(--primary-color, #17B198); /* Иконка становится цвета темы */
+}
+.action-button--notes-toggle.notes-active {
+     background-color: #eef;
+     border-color: #aac;
+}
+
+/* --- Панель Заметок --- */
+.lesson-notes-panel {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.5s ease-out, opacity 0.4s ease-out, margin-top 0.5s ease-out, padding 0.5s ease-out;
+    margin-top: 0;
+    padding: 0 15px; /* Паддинг для контента внутри */
+    background-color: #f8f9fa; /* Легкий фон для выделения */
+    border-radius: 0 0 8px 8px; /* Скругление снизу */
+    border: 1px solid #eee;
+    border-top: none; /* Убираем верхний бордер, он у панели */
+}
+.lesson-notes-panel.notes-visible {
+    max-height: 500px; /* Достаточная высота для контента */
+    opacity: 1;
+    margin-top: -1px; /* Компенсируем нижний бордер панели */
+    padding: 20px 15px;
+}
+.lesson-note-textarea {
+     width: 100%;
+     min-height: 100px;
+     padding: 10px;
+     border: 1px solid #ccc;
+     border-radius: 6px;
+     font-size: 14px;
+     resize: vertical;
+     margin-bottom: 10px;
+}
+.lesson-note-save-btn {
+     display: inline-block;
+     padding: 6px 15px;
+     font-size: 14px;
+     font-weight: 600;
+     color: #fff;
+     background-color: var(--primary-color, #17B198);
+     border: none;
+     border-radius: 6px;
+     cursor: pointer;
+     transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+.lesson-note-save-btn:hover { background-color: var(--primary-color-dark, #13917c); }
+.lesson-note-save-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.note-save-status { margin-left: 10px; font-size: 0.85rem; color: #6c757d; }
+
+/* --- Навигация --- */
+.lesson-navigation {
+    margin-top: 40px;
+    padding-top: 25px; /* Добавим отступ сверху */
+    border-top: 1px solid #eee; /* Вернем верхний разделитель */
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+.lesson-navigation a {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    border: 1px solid transparent;
+    text-align: center;
+}
+.lesson-navigation a:hover {
+    transform: translateY(-2px); /* Небольшой подъем при наведении */
+}
+.lesson-navigation a.btn-secondary {
+     background-color: #f1f3f5; /* Светло-серый фон */
+     color: #495057; /* Темно-серый текст */
+     border-color: #dee2e6;
+}
+ .lesson-navigation a.btn-secondary:hover {
+     background-color: #e9ecef;
+     border-color: #ced4da;
+ }
+ .lesson-navigation a.btn-primary {
+     background-color: var(--primary-color, #17B198);
+     color: white;
+     border-color: var(--primary-color, #17B198);
+ }
+ .lesson-navigation a.btn-primary:hover {
+     background-color: var(--primary-color-dark, #13917c);
+     border-color: var(--primary-color-dark, #13917c);
+ }
+ .lesson-navigation > span {
+     display: inline-block;
+     width: 100px;
+     visibility: hidden;
+ }
+ @media (max-width: 576px) {
+     .lesson-navigation {
+         flex-direction: column;
+     }
+      .lesson-navigation > span { display: none; }
+      .lesson-navigation a { width: 100%; box-sizing: border-box; } /* На всю ширину */
+ }
+
+/* Скрытый текст для доступности */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* --- СТИЛИ ДЛЯ TOAST УВЕДОМЛЕНИЙ --- */
+#toast-container {
+    position: fixed;
+    bottom: 20px; /* Отступ снизу */
+    right: 20px;  /* Отступ справа */
+    z-index: 1050; /* Поверх других элементов */
+    display: flex;
+    flex-direction: column-reverse; /* Новые уведомления появляются сверху */
+    align-items: flex-end; /* Выравнивание по правому краю */
+    gap: 10px; /* Расстояние между уведомлениями */
+}
+
+.toast-notification {
+    background-color: #d4edda; /* Светло-зеленый фон */
+    color: #155724; /* Темно-зеленый текст */
+    border: 1px solid #c3e6cb;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    min-width: 250px; /* Минимальная ширина */
+    max-width: 350px; /* Максимальная ширина */
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateX(100%); /* Начальное положение за экраном справа */
+    transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+    will-change: transform, opacity; /* Оптимизация анимации */
+}
+
+.toast-notification.show {
+    opacity: 1;
+    transform: translateX(0); /* Возвращаем на место */
+}
+
+.toast-notification.hide {
+    opacity: 0;
+    transform: translateX(100%); /* Снова уезжает вправо */
+}
+
+/* --- Стили для вкладок "Все уроки" / "Избранное" на странице lessons.php --- */
+.lessons-view-toggle {
+    display: flex;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--lesson-card-border, #EDF0F0);
+    padding-bottom: -1px;
+}
+
+.tab-button {
+    padding: 10px 20px;
+    margin-right: 5px;
+    margin-bottom: -1px;
+    border: 1px solid transparent;
+    border-bottom: 2px solid transparent;
+    background-color: transparent;
+    color: var(--lesson-dark-gray, #747D8C);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+    border-radius: 6px 6px 0 0;
+    position: relative;
+    z-index: 1;
+}
+
+.tab-button:hover {
+    color: var(--lesson-primary-color, #17B198);
+}
+
+.tab-button.active {
+    color: var(--lesson-primary-color, #17B198);
+    border-color: var(--lesson-card-border, #EDF0F0) var(--lesson-card-border, #EDF0F0) var(--lesson-card-bg, #ffffff);
+    border-width: 1px 1px 2px 1px;
+    border-style: solid;
+    background-color: var(--lesson-card-bg, #ffffff);
+    z-index: 2;
+}
+
+#no-favorite-lessons-message {
+    padding: 20px;
+    text-align: center;
+    color: var(--lesson-dark-gray, #747D8C);
+    background-color: var(--lesson-light-gray, #f8f9fa);
+    border: 1px dashed var(--lesson-medium-gray, #e9ecef);
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+/* --- Стили для иконки "Избранное" в списке уроков --- */
+.lesson-item__favorite-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.lesson-item__favorite-btn svg {
+    width: 24px; /* Увеличим размер сердечка */
+    height: 24px; /* Увеличим размер сердечка */
+    fill: #d1d8e0; /* Серый, неактивный цвет */
+    transition: fill 0.2s, transform 0.2s;
+}
+
+.lesson-item__favorite-btn:not(.favorited):hover {
+    background-color: #f1f3f5; /* Легкий фон при наведении */
+}
+.lesson-item__favorite-btn:not(.favorited):hover svg {
+    fill: #aeb9c5; /* Чуть темнее при наведении */
+}
+
+.lesson-item__favorite-btn.favorited {
+    /* Можно добавить эффект при активации */
+}
+
+.lesson-item__favorite-btn.favorited svg {
+    fill: #fc5c65; /* Яркий цвет для избранного */
+}
+
+.lesson-item__favorite-btn.favorited:hover svg {
+    fill: #c82333;
+}

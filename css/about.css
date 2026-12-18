@@ -1,0 +1,455 @@
+/* css/about.css */
+
+/* --- Переменные --- */
+.about-page-container {
+    --primary-color: #17B198;
+    --primary-color-dark: #13917c;
+    --text-color: #4D5766;
+    --secondary-text-color: #747D8C;
+    --light-gray-bg: #F6F7F7;
+    --border-color: #EDF0F0;
+    --label-color: #4D5766;
+    --link-color: #17B198;
+    --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    --input-border: #DDE2E8;
+    --input-bg: #FFFFFF;
+    --input-focus-border: #17B198;
+    --button-text-color: #FFFFFF;
+    --error-color: #721c24;
+    --error-bg: #f8d7da;
+    /* Новый цвет для пузыря отзыва */
+    --review-bubble-bg: #fffbeb; /* Бледно-желтый */
+    /* Цвет для хвостика пузыря */
+    --review-bubble-tip-color: var(--review-bubble-bg);
+}
+
+/* --- Общий контейнер страницы --- */
+.about-page-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 30px 40px;
+    color: var(--text-color);
+    line-height: 1.65;
+    font-family: Arial, sans-serif;
+}
+
+/* --- Заголовки --- */
+.about-page-container h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin: 0 0 25px 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+.about-page-container h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin: 40px 0 20px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* --- Текстовые блоки --- */
+.about-text-block p,
+.contact-block p {
+    margin-bottom: 1em; /* Расстояние между параграфами */
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #555;
+    text-align: justify; /* Выравнивание по ширине */
+}
+.about-text-block strong { font-weight: 700; }
+
+/* --- Контакты --- */
+.contact-block p { margin-bottom: 10px; }
+.contact-block a {
+    color: var(--link-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+.contact-block a:hover {
+    color: var(--primary-color-dark);
+    text-decoration: underline;
+}
+
+/* --- Review Section Styles --- */
+.reviews-block {
+    margin-top: 40px; /* Space above reviews */
+}
+
+.reviews-block h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--secondary-color);
+}
+
+/* Review Form Styles */
+.review-form-wrapper {
+    background-color: var(--light-gray-bg, #F6F7F7); /* Use variable or fallback */
+    padding: 25px 30px;
+    border-radius: 12px;
+    margin-bottom: 40px;
+    border: 1px solid var(--border-color, #EDF0F0);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.review-form-wrapper .form-group {
+    margin-bottom: 20px;
+}
+
+.review-form-wrapper label {
+    display: block;
+    margin-bottom: 8px;
+    color: #818181;
+    font-size: 0.95em;
+    font-weight: 600;
+}
+
+.review-form-wrapper .form-select,
+.review-form-wrapper .form-textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--input-border, #DDE2E8);
+    border-radius: 8px;
+    background-color: var(--input-bg, #FFFFFF);
+    font-size: 1em;
+    color: var(--text-color, #4D5766);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.review-form-wrapper .form-select {
+    appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23747D8C%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); /* Darker arrow */
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 10px 10px;
+    padding-right: 40px;
+}
+
+.review-form-wrapper .form-textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.review-form-wrapper .form-select:focus,
+.review-form-wrapper .form-textarea:focus {
+    outline: none;
+    border-color: var(--input-focus-border, #17B198);
+    box-shadow: 0 0 0 3px rgba(23, 177, 152, 0.15);
+}
+
+.review-form-wrapper .form-button {
+    display: inline-block;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    line-height: 1.5;
+    background-color: var(--primary-color, #17B198);
+    color: var(--button-text-color, #FFFFFF);
+}
+
+.review-form-wrapper .form-button:hover {
+    background-color: var(--primary-color-dark, #13917c);
+    box-shadow: 0 4px 10px rgba(23, 177, 152, 0.2);
+}
+
+.review-form-wrapper .form-button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.review-form-wrapper .form-validation-error {
+    color: var(--error-color, #721c24);
+    font-size: 0.85em;
+    margin-top: 5px;
+    display: block; /* Make sure it's visible */
+    min-height: 1.2em; /* Reserve space to prevent layout shifts */
+}
+
+.review-form-wrapper .form-submit-error {
+    color: var(--error-color, #721c24);
+    background-color: var(--error-bg, #f8d7da);
+    border: 1px solid var(--error-color, #721c24);
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-size: 0.9em;
+    text-align: left;
+}
+
+.login-prompt {
+    background-color: var(--light-gray-bg, #F6F7F7);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 40px;
+    border: 1px solid var(--border-color, #EDF0F0);
+    font-size: 1em;
+}
+
+.login-prompt a {
+    color: var(--link-color, #17B198);
+    font-weight: 600;
+}
+
+/* Grid for Review Cards */
+.review-list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive columns */
+    gap: 25px; /* Space between cards */
+}
+
+/* Individual Review Card */
+.review-card {
+    background-color: #ffffff; /* Clean white background */
+    border-radius: 12px; /* Softer corners */
+    padding: 25px; /* More padding */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07); /* Softer, more modern shadow */
+    border: 1px solid var(--border-color-light);
+    display: flex;
+    flex-direction: column; /* Stack text and author vertically */
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Review Text */
+.review-text {
+    font-size: 1.05em; /* Slightly larger text */
+    color: var(--text-color);
+    line-height: 1.6;
+    margin-bottom: 20px; /* Space before author info */
+    flex-grow: 1; /* Allow text to take available space */
+    /* Optional: Style as quote */
+    /* font-style: italic; */
+    /* border-left: 3px solid var(--primary-color); */
+    /* padding-left: 15px; */
+}
+
+/* Author Info Block */
+.review-author-info {
+    display: flex;
+    align-items: center;
+    margin-top: auto; /* Push author to the bottom if card heights vary */
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color-light); /* Subtle separator */
+}
+
+.review-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    margin-right: 15px;
+    object-fit: cover;
+    border: 2px solid #fff; /* White border for definition */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.review-author-details {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.4;
+}
+
+.author-name {
+    font-weight: 700;
+    color: var(--secondary-color);
+    font-size: 1em;
+}
+
+/* Star Rating */
+.review-author-rating-stars {
+    color: #ffc107; /* Standard gold color for stars */
+    font-size: 1.1em; /* Make stars slightly bigger */
+    margin: 2px 0; /* Adjust spacing */
+}
+
+.review-author-rating-stars .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Review Date (Added) */
+.review-date {
+    font-size: 0.85em;
+    color: #999; /* Lighter color for date */
+    margin-top: 3px;
+}
+
+/* Messages */
+.no-reviews-message,
+.error-message {
+    text-align: center;
+    color: #888;
+    padding: 30px 0;
+    font-style: italic;
+}
+.error-message {
+    color: var(--error-color);
+    font-weight: bold;
+}
+
+/* Сообщение для неавторизованных */
+.about-page-container .login-prompt {
+    background-color: var(--light-gray-bg);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 40px;
+    border: 1px solid var(--border-color);
+    font-size: 15px;
+}
+
+/* --- Адаптивность --- */
+@media (max-width: 768px) {
+    /* Делаем одну колонку для отзывов на планшетах и мобильных */
+    .review-list-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    .about-page-container { padding: 20px 20px; }
+    .about-page-container h1 { font-size: 26px; }
+    .about-page-container h2 { font-size: 22px; }
+    .review-form-wrapper { padding: 20px; }
+    .review-bubble { padding: 20px 25px; }
+}
+
+@media (max-width: 480px) {
+     .about-page-container { padding: 15px 15px; }
+     .about-page-container h1 { font-size: 24px; }
+     .about-page-container h2 { font-size: 20px; }
+     .review-bubble { padding: 15px 20px; }
+     .review-author-info { padding-left: 0; gap: 10px; }
+     .review-author-info .review-avatar { width: 40px; height: 40px; }
+     .review-author-details .author-name { font-size: 15px; }
+     .review-author-details .author-title { font-size: 13px; }
+}
+/* === Дополнения для css/about.css === */
+
+/* --- Стили для звезд рейтинга в блоке автора --- */
+.review-author-details .review-author-rating-stars {
+    color: var(--rating-star-color, #f39c12);
+    font-size: 16px;
+    line-height: 1;
+    margin-bottom: 5px;
+    margin-top: 3px;
+    /* Добавляем отрицательный letter-spacing */
+    /* Поэкспериментируйте со значением (-0.5px, -1px, -1.5px), */
+    /* чтобы найти оптимальное для вашего шрифта */
+    letter-spacing: -1px;
+}
+
+/* Стиль для скрытия текста для скринридеров (если нужно) */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ==================== DARK MODE OVERRIDES ==================== */
+
+.dark-mode .about-page-container {
+    /* Override CSS variables */
+    --text-color: #f0f0f0;
+    --secondary-text-color: #a0a0a0;
+    --light-gray-bg: #2c2c2c;
+    --border-color: #4f4f4f;
+    --link-color: #58c6b4;
+    --input-border: #4f4f4f;
+    --input-bg: #373737;
+    --input-focus-border: #58c6b4;
+    --button-text-color: #ffffff;
+    --review-bubble-bg: #3a3a3a;
+    --review-bubble-tip-color: #3a3a3a;
+}
+
+.dark-mode .about-page-container {
+    background-color: #232323;
+    color: var(--text-color);
+}
+
+.dark-mode .about-page-container h1,
+.dark-mode .about-page-container h2 {
+    color: var(--text-color);
+    border-bottom-color: var(--border-color);
+}
+
+.dark-mode .about-text-block p,
+.dark-mode .contact-block p {
+    color: var(--secondary-text-color);
+}
+
+.dark-mode .contact-block a {
+    color: var(--link-color);
+}
+.dark-mode .contact-block a:hover {
+    color: #7ad8c8;
+}
+
+.dark-mode .review-form-wrapper {
+    background-color: var(--light-gray-bg);
+    border-color: var(--border-color);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.dark-mode .review-form-wrapper .form-select,
+.dark-mode .review-form-wrapper .form-textarea {
+    background-color: var(--input-bg);
+    border-color: var(--input-border);
+    color: var(--text-color);
+}
+.dark-mode .review-form-wrapper .form-select:focus,
+.dark-mode .review-form-wrapper .form-textarea:focus {
+    border-color: var(--input-focus-border);
+    box-shadow: 0 0 0 3px rgba(88,198,180,0.3);
+}
+
+.dark-mode .review-form-wrapper .form-button {
+    background-color: var(--link-color);
+}
+.dark-mode .review-form-wrapper .form-button:hover {
+    background-color: #3aa597;
+}
+
+.dark-mode .login-prompt {
+    background-color: var(--light-gray-bg);
+    border-color: var(--border-color);
+    color: var(--secondary-text-color);
+}
+
+.dark-mode .review-bubble {
+    background-color: #373737;
+}
+
+.dark-mode .review-card {
+    background-color: var(--surface-color, #373737);
+    border-color: var(--border-color, #4f4f4f);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+}

@@ -1,0 +1,421 @@
+/* css/friends.css */
+/* Стили, перенесенные из friends.php */
+
+/* --- CSS Переменные --- */
+:root {
+    --primary-color: #17B198;
+    --primary-color-dark: #13917c;
+    --secondary-color: #4D5766;
+    --light-gray: #f8f9fa;
+    --medium-gray: #e9ecef;
+    --dark-gray: #747D8C;
+    --text-color: #4D5766;
+    --card-bg: #ffffff;
+    --card-border: #EDF0F0;
+    --success-color: #155724;
+    --success-bg: #d4edda;
+    --error-color: #721c24;
+    --error-bg: #f8d7da;
+    --link-color: #17B198;
+    --tab-active-border: #17B198;
+    --tab-hover-bg: #f1f3f5;
+}
+
+/* ==================== DARK MODE OVERRIDES ==================== */
+
+body.dark-mode {
+    --light-gray: #2c2c2c;
+    --medium-gray: #4f4f4f;
+    --dark-gray: #a0a0a0;
+    --text-color: #f0f0f0;
+    --card-bg: #373737;
+    --card-border: #4f4f4f;
+    --success-bg: #264d2f;
+    --success-color: #a8e6a2;
+    --error-bg: #5c3e3e;
+    --error-color: #ff8a8a;
+    --link-color: #58c6b4;
+    --tab-hover-bg: #333;
+    --tab-active-border: #58c6b4;
+}
+
+.dark-mode .friends-page-wrapper {
+    background-color: var(--card-bg);
+    border-color: var(--card-border);
+    box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+}
+
+.dark-mode .tabs-nav {
+    border-bottom-color: var(--card-border);
+}
+
+.dark-mode .tabs-nav .tab-link {
+    color: var(--dark-gray);
+}
+.dark-mode .tabs-nav .tab-link:hover {
+    background-color: var(--tab-hover-bg);
+    color: var(--text-color);
+}
+.dark-mode .tabs-nav .tab-link.active {
+    color: var(--link-color);
+    border-bottom-color: var(--tab-active-border);
+}
+
+.dark-mode .user-card {
+    background-color: var(--light-gray);
+    border-color: var(--card-border);
+}
+.dark-mode .user-card:hover {
+    border-color: var(--medium-gray);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+.dark-mode #userSearchInput {
+    background-color: var(--card-bg);
+    border-color: var(--card-border);
+    color: var(--text-color);
+}
+.dark-mode #userSearchInput:focus {
+    border-color: var(--link-color);
+    box-shadow: 0 0 0 3px rgba(88, 198, 180, 0.3);
+}
+
+.dark-mode .btn-icon {
+    background-color: #4a4a4a;
+    border-color: var(--card-border);
+}
+
+.dark-mode .btn-icon--add,
+.dark-mode .btn-icon--accept {
+    color: var(--link-color);
+}
+
+.dark-mode .btn-icon--remove,
+.dark-mode .btn-icon--reject,
+.dark-mode .btn-icon--cancel {
+    color: var(--error-color);
+}
+
+.dark-mode .empty-list-message {
+    color: var(--dark-gray);
+}
+
+.dark-mode .user-card__name {
+    color: var(--text-color, #f0f0f0);
+}
+.dark-mode .user-card__username {
+    color: var(--dark-gray, #c2c2c2);
+}
+
+/* --- Контейнер страницы --- */
+.friends-page-wrapper {
+    max-width: 900px; /* Ширина контейнера */
+    margin: 30px auto;
+    padding: 25px;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+    border: 1px solid var(--card-border);
+    min-height: 65vh; /* Задаем минимальную высоту, чтобы прижать футер */
+}
+
+/* --- Сообщения --- */
+.friends-page-wrapper .message {
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    border: 1px solid transparent;
+}
+.friends-page-wrapper .message.success {
+    background-color: var(--success-bg);
+    color: var(--success-color);
+    border-color: #c3e6cb;
+}
+.friends-page-wrapper .message.error {
+    background-color: var(--error-bg);
+    color: var(--error-color);
+    border-color: #f5c6cb;
+}
+
+/* --- Табы (вкладки) --- */
+.tabs-nav {
+    display: flex;
+    border-bottom: 2px solid var(--card-border);
+    margin-bottom: 25px;
+}
+.tabs-nav .tab-link {
+    padding: 12px 20px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px; /* Наложение на нижнюю границу контейнера */
+    color: var(--dark-gray);
+    font-weight: 600;
+    font-size: 16px;
+    transition: color 0.2s, border-color 0.2s;
+}
+.tabs-nav .tab-link:hover {
+    color: var(--secondary-color);
+    background-color: var(--tab-hover-bg);
+}
+.tabs-nav .tab-link.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--tab-active-border);
+}
+.tab-pane {
+    display: none;
+}
+.tab-pane.active {
+    display: block;
+}
+
+/* Поле поиска для вкладки "Найти друзей" */
+#userSearchInput {
+    width: 100%;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid var(--card-border);
+    font-size: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+}
+#userSearchInput:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(23, 177, 152, 0.15);
+}
+
+/* --- Общие стили для списков пользователей --- */
+.user-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+/* Для вкладки "Найти друзей" делаем максимум 2 колонки */
+#tab-all_users .user-list {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+@media (min-width: 768px) {
+    #tab-all_users .user-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.user-card {
+    display: flex;
+    align-items: center;
+    background-color: var(--light-gray);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+.user-card:hover {
+    border-color: #ddd;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.user-card__avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 15px;
+    object-fit: cover;
+}
+.user-card__info-wrapper { /* Новая обертка для ссылки на профиль */
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: inherit;
+    min-width: 0; /* Для корректного сжатия flex-элементов */
+}
+.user-card__info-wrapper:hover .user-card__name {
+    color: var(--primary-color);
+}
+.user-card__info {
+    flex-grow: 1;
+}
+.user-card__name {
+    font-weight: 700;
+    color: var(--secondary-color);
+    transition: color 0.2s; /* Плавный переход цвета для ссылки */
+}
+.user-card__username {
+    font-size: 14px;
+    color: var(--dark-gray);
+}
+.user-card__actions {
+    margin-top: 0; /* Убираем верхний отступ, т.к. выравниваем по центру */
+    margin-left: auto; /* Прижимаем кнопки вправо */
+    padding-left: 15px;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    align-items: center;
+}
+
+/* --- Кнопки-ИКОНКИ --- */
+.btn-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    font-size: 16px; /* Размер иконки */
+    border: 1px solid var(--card-border);
+    border-radius: 8px; /* Скругленные углы */
+    cursor: pointer;
+    background-color: #fff;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+}
+.btn-icon:hover {
+    transform: translateY(-1px);
+}
+
+.btn-icon--add, .btn-icon--accept {
+    color: var(--primary-color);
+}
+.btn-icon--add:hover, .btn-icon--accept:hover {
+    background-color: rgba(23, 177, 152, 0.1); /* soft green */
+    border-color: rgba(23, 177, 152, 0.3);
+}
+
+.btn-icon--remove, .btn-icon--reject, .btn-icon--cancel {
+    color: var(--error-color);
+}
+.btn-icon--remove:hover, .btn-icon--reject:hover, .btn-icon--cancel:hover {
+    background-color: rgba(220, 53, 69, 0.08); /* soft red */
+    border-color: rgba(220, 53, 69, 0.2);
+}
+
+/* --- Кнопки --- */
+.btn {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+}
+.btn-primary:hover {
+    background-color: var(--primary-color-dark);
+    border-color: var(--primary-color-dark);
+}
+.btn-danger {
+    background-color: #dc3545;
+    color: #fff;
+    border-color: #dc3545;
+}
+.btn-danger:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+}
+.btn-secondary {
+    background-color: var(--medium-gray);
+    color: var(--secondary-color);
+    border-color: #ccc;
+}
+.btn-secondary:hover {
+    background-color: #ddd;
+}
+
+/* Скрытая форма для отправки POST запросов */
+.hidden-form { display: none; }
+
+/* Сообщение, если список пуст */
+.empty-list-message {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--dark-gray);
+    background-color: var(--light-gray);
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+h2 {
+    text-align: left; /* Меняем выравнивание для лучшего вида на мобильных */
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--medium-gray);
+}
+
+/* ==================== RESPONSIVE ADAPTATION ==================== */
+
+@media (max-width: 768px) {
+    .friends-page-wrapper {
+        padding: 15px;
+        margin: 15px;
+    }
+}
+
+@media (max-width: 576px) {
+    .tabs-nav {
+        flex-wrap: wrap; /* Разрешаем перенос вкладок */
+        justify-content: center;
+        gap: 5px;
+    }
+    .tabs-nav .tab-link {
+        flex-grow: 1; /* Растягиваем табы для заполнения пространства */
+        text-align: center;
+        padding: 10px 5px;
+        font-size: 14px;
+    }
+
+    .user-list {
+        /* Переключаем на одну колонку */
+        grid-template-columns: 1fr;
+    }
+    
+    #tab-all_users .user-list {
+         /* Также одна колонка */
+        grid-template-columns: 1fr;
+    }
+
+    .user-card {
+        flex-direction: row;         /* Горизонтальное расположение */
+        align-items: center;         /* Вертикальное выравнивание */
+        padding: 14px 16px;          /* Чуть больше горизонтальных отступов */
+    }
+
+    .user-card__info-wrapper {
+        flex-direction: row;         /* Возвращаем горизонтальное расположение */
+        align-items: center;
+        gap: 12px;                   /* Отступ между аватаром и текстом */
+        text-align: left;
+    }
+    
+    .user-card__avatar {
+        width: 56px;
+        height: 56px;
+        margin-right: 12px;          /* Сохраняем отступ справа */
+    }
+
+    .user-card__info {
+        flex-grow: 1;
+        min-width: 0;                /* Корректное сжатие при длинных никах */
+    }
+
+    .btn-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .user-list {
+        gap: 24px;
+    }
+} 

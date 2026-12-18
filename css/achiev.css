@@ -1,0 +1,223 @@
+/* === Стили для страницы достижений === */
+
+/* Контейнер для основного контента страницы (предполагаем, что он внутри общего макета) */
+.main-content {
+    padding: 30px 40px; /* Отступы внутри основной области контента */
+    width: 100%;
+    max-width: 1100px; /* Ограничим ширину для лучшей читаемости */
+    margin: 0 auto; /* Центрируем контент */
+    box-sizing: border-box;
+    min-height: 570px;
+    position: relative;
+    bottom: 30px;
+}
+
+/* Заголовок страницы */
+.main-content h1 {
+    font-size: 30px; /* Размер как у заголовков форм */
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 35px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee; /* Разделитель */
+}
+
+.svg-oblako {
+    display: flex;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    bottom: 60px;
+}
+
+/* Контейнер для списка достижений */
+.achievements-list {
+    display: grid;
+    /* Адаптивная сетка: 1 колонка на маленьких экранах, 2 на средних, 3 на больших */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px; /* Расстояние между карточками */
+}
+
+/* Карточка достижения */
+.achievement-card {
+    background-color: #fff; /* Белый фон карточки */
+    border-radius: 12px; /* Более скругленные углы */
+    padding: 25px;
+    display: flex;
+    align-items: flex-start; /* Выравнивание по верху */
+    gap: 20px; /* Расстояние между иконкой и текстом */
+    border: 1px solid var(--input-border-color, #EDF0F0); /* Тонкая рамка */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06); /* Мягкая тень */
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    overflow: hidden; /* Чтобы внутренние элементы не вылезали */
+}
+
+.achievement-card:hover {
+    transform: translateY(-5px); /* Легкий подъем при наведении */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.09);
+}
+
+/* Иконка достижения */
+.achievement-icon-wrapper {
+    flex-shrink: 0; /* Иконка не будет сжиматься */
+    width: 65px; /* Размер обертки иконки */
+    height: 65px;
+    background-color: var(--info-column-bg, #ECF9F7); /* Светло-зеленый фон */
+    border-radius: 50%; /* Круглая иконка */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; /* Обрезать изображение, если оно не квадратное */
+}
+
+.achievement-icon-wrapper img {
+    width: 80%; /* Иконка чуть меньше обертки */
+    height: 80%;
+    object-fit: contain; /* Масштабировать иконку без искажений */
+}
+
+/* Контентная часть карточки */
+.achievement-details {
+    flex-grow: 1; /* Занимает оставшееся место */
+}
+
+.achievement-details h3 {
+    margin: 0 0 8px 0; /* Отступ снизу */
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.achievement-details p {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    color: var(--text-color);
+    line-height: 1.5;
+    opacity: 0.9; /* Чуть менее яркое описание */
+}
+
+/* Дата получения */
+.achievement-date {
+    font-size: 13px;
+    color: var(--placeholder-color, #747D8C); /* Светло-серый цвет */
+    display: flex;
+    align-items: center;
+    gap: 6px; /* Расстояние между иконкой календаря и датой */
+}
+
+.achievement-date .date-icon {
+    font-size: 14px; /* Размер иконки календаря */
+    line-height: 1; /* Убираем лишнюю высоту строки */
+}
+
+/* Сообщение, если нет достижений */
+.no-achievements {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    color: var(--text-color);
+    border: 1px solid var(--input-border-color, #EDF0F0);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    font-size: 16px;
+}
+
+/* Адаптивность для списка достижений */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 20px;
+    }
+    .main-content h1 {
+        font-size: 26px;
+        margin-bottom: 25px;
+    }
+    .achievements-list {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Уменьшаем мин. ширину */
+        gap: 20px;
+    }
+    .achievement-card {
+        padding: 20px;
+        gap: 15px;
+    }
+    .achievement-icon-wrapper {
+        width: 55px;
+        height: 55px;
+    }
+    .achievement-details h3 {
+        font-size: 17px;
+    }
+     .achievement-details p {
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+     .achievement-date {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-content h1 {
+        font-size: 22px;
+    }
+    /* На совсем маленьких экранах карточки могут идти в одну колонку */
+     .achievements-list {
+        grid-template-columns: 1fr; /* Одна колонка */
+    }
+    .achievement-card {
+        flex-direction: column; /* Иконка над текстом */
+        align-items: center; /* Центрируем все */
+        text-align: center;
+    }
+    .achievement-icon-wrapper {
+        margin-bottom: 15px; /* Отступ под иконкой */
+    }
+    .achievement-date {
+        justify-content: center; /* Центрируем дату */
+    }
+     .no-achievements {
+        padding: 20px;
+        font-size: 15px;
+    }
+}
+
+/* ==================== DARK MODE OVERRIDES ==================== */
+
+.dark-mode .main-content h1 {
+    color: var(--heading-color, #ffffff);
+    border-bottom-color: var(--border-color, #4f4f4f);
+}
+
+.dark-mode .svg-oblako {
+    /* Remove the dark mode override for the svg-oblako */
+}
+
+.dark-mode .achievement-card {
+    background-color: var(--surface-color, #373737);
+    border-color: var(--border-color, #4f4f4f);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.dark-mode .achievement-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode .achievement-icon-wrapper {
+    background-color: var(--bg-color, #232323);
+}
+
+.dark-mode .achievement-details h3,
+.dark-mode .achievement-details p {
+    color: var(--text-color, #f0f0f0);
+}
+
+.dark-mode .achievement-date {
+    color: var(--dark-gray, #a0a0a0);
+}
+
+.dark-mode .no-achievements {
+    background-color: var(--surface-color, #373737);
+    color: var(--text-color, #f0f0f0);
+    border-color: var(--border-color, #4f4f4f);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}

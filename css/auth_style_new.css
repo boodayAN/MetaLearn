@@ -1,0 +1,451 @@
+/* css/auth_style_new.css */
+
+/* --- Базовые стили и переменные (если хотите) --- */
+:root {
+    --primary-color: #17B198; /* Основной зеленый цвет Skillspace */
+    --primary-color-dark: #13917c;
+    --secondary-button-bg: #F6F7F7;
+    --secondary-button-text: #545D6B;
+    --text-color: #4D5766;
+    --label-color: #4D5766;
+    --placeholder-color: #AAAFB8;
+    --input-border-color: #DDE2E8;
+    --input-focus-border-color: #17B198;
+    --input-bg-color: #F6F7F7; /* Фон полей ввода как в дизайне */
+    --info-column-bg: #ECF9F7; /* Фон правой колонки (светло-зеленый) */
+    --error-bg: #f8d7da;
+    --error-text: #721c24;
+    --error-border: #f5c6cb;
+    --success-bg: #d4edda;
+    --success-text: #155724;
+    --success-border: #c3e6cb;
+    --body-bg: #FFFFFF; /* Белый фон как в дизайне */
+    --info-banner-bg: #ECF9F7; /* Фон баннера под заголовком */
+    --info-banner-text: #4D5766;
+    --info-column-text: #4D5766;
+}
+
+/* --- Общие стили страницы --- */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif; /* Шрифт из вашего шаблона */
+    background-color: var(--body-bg);
+    line-height: 1.6;
+    color: var(--text-color);
+    display: flex; /* Для центрирования wrapper */
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+/* --- Макет --- */
+.page-wrapper {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.form-column {
+    flex: 1 1 55%; /* Занимает большую часть */
+    padding: 30px 50px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; /* Прокрутка, если контент не влезает */
+}
+
+.info-column {
+    flex: 1 1 45%; /* Занимает меньшую часть */
+    background-color: var(--info-column-bg);
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Центрируем контент по вертикали */
+    color: var(--info-column-text);
+    /* Можно добавить фоновый паттерн/изображение */
+     background-image: url('../images/auth_bg_pattern.svg'); /* Пример */
+     background-size: cover;
+     background-position: center;
+}
+
+.info-column h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: var(--text-color); /* Используем основной цвет текста */
+}
+
+.info-column p {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.info-column ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 20px;
+}
+
+.info-column li {
+    padding-left: 25px;
+    position: relative;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.info-column li::before {
+    content: '✓'; /* Галочка */
+    color: var(--primary-color);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: bold;
+}
+
+
+/* --- Хедер в колонке формы --- */
+.auth-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px; /* Отступ от формы */
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee; /* Легкая линия под хедером */
+}
+
+.logo-link .logo-image {
+    height: 50px; /* Подберите высоту вашего логотипа */
+    display: block;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Расстояние между "Уже есть аккаунт?" и кнопкой */
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+/* --- Основная часть колонки формы --- */
+.auth-main {
+    flex-grow: 1; /* Занимает оставшееся место */
+    display: flex;
+    justify-content: center; /* Центрируем контейнер формы */
+    align-items: center; /* Центрируем по вертикали */
+    padding-top: 30px; /* Доп отступ сверху */
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 480px; /* Макс. ширина формы */
+}
+
+.auth-container h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-top: -30px;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+/* Баннер под заголовком */
+.info-banner {
+    background-color: var(--info-banner-bg);
+    color: var(--info-banner-text);
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    font-size: 14px;
+    display: inline-flex; /* Чтобы обтекал иконку */
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+}
+
+.info-banner span { /* Для emoji/иконки */
+    font-size: 18px;
+}
+
+/* --- Форма --- */
+.auth-form {
+    margin-top: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left; /* Выравнивание label */
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--label-color);
+    font-size: 14px;
+    font-weight: 700; /* Более жирный шрифт для меток */
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 15px; /* Внутренние отступы */
+    border: 1px solid var(--input-border-color);
+    border-radius: 8px; /* Скругление */
+    background-color: var(--input-bg-color); /* Светло-серый фон */
+    font-size: 16px;
+    color: var(--text-color);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input::placeholder {
+    color: var(--placeholder-color);
+    opacity: 1; /* Убедимся, что плейсхолдер виден */
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--input-focus-border-color);
+    background-color: #fff; /* Белый фон при фокусе */
+    box-shadow: 0 0 0 3px rgba(23, 177, 152, 0.15); /* Подсветка */
+}
+
+/* Обертка для полей с иконками (телефон, пароль) */
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-with-icon .form-input {
+    padding-left: 45px; /* Место для иконки слева */
+}
+
+.input-with-icon .input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--placeholder-color);
+    font-size: 18px; /* Размер иконки/флага */
+    pointer-events: none; /* Чтобы не мешала клику на input */
+}
+
+/* Кнопка показа пароля */
+.input-with-icon .password-toggle {
+    position: absolute;
+    right: 1px; /* Небольшой отступ от края */
+    top: 1px;
+    bottom: 1px;
+    width: 45px; /* Ширина кнопки */
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--placeholder-color);
+    font-size: 18px; /* Размер иконки глаза */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 0 8px 8px 0; /* Скругление справа */
+    pointer-events: auto; /* Кнопка кликабельна */
+    transition: color 0.2s ease;
+}
+
+.input-with-icon .password-toggle:hover,
+.input-with-icon .password-toggle:focus {
+    color: var(--text-color);
+    outline: none;
+}
+
+/* Поле ввода пароля при наличии кнопки */
+.input-with-icon .form-input[type="password"],
+.input-with-icon .form-input[type="text"] { /* Когда пароль показан */
+     padding-right: 50px; /* Место для кнопки справа */
+     padding-left: 15px; /* Возвращаем обычный отступ слева */
+}
+/* Убираем левую иконку для поля пароля */
+.input-with-icon .form-input[type="password"] + .input-icon,
+.input-with-icon .form-input[type="text"] + .input-icon {
+    display: none;
+}
+
+
+/* --- Кнопки --- */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    line-height: 1.5; /* Выравнивание текста по вертикали */
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-color-dark);
+    box-shadow: 0 4px 10px rgba(23, 177, 152, 0.2);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-button-bg);
+    color: var(--secondary-button-text);
+    border: 1px solid var(--input-border-color); /* Тонкая рамка */
+}
+
+.btn-secondary:hover {
+    background-color: #e9ecef; /* Немного темнее при наведении */
+}
+
+.btn-full-width {
+    width: 100%;
+    padding-top: 14px; /* Чуть больше отступы для главной кнопки */
+    padding-bottom: 14px;
+    margin-top: 15px; /* Отступ от последнего поля */
+}
+
+/* --- Сообщения --- */
+.error-message, .success-message {
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    text-align: left;
+    border: 1px solid transparent;
+}
+
+.error-message {
+    background-color: var(--error-bg);
+    color: var(--error-text);
+    border-color: var(--error-border);
+}
+
+.success-message {
+    background-color: var(--success-bg);
+    color: var(--success-text);
+    border-color: var(--success-border);
+}
+
+/* Ссылка "Забыли пароль?" или переключение формы */
+.auth-switch-link {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.auth-switch-link a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.auth-switch-link a:hover {
+    text-decoration: underline;
+}
+
+/* --- Адаптивность --- */
+@media (max-width: 992px) {
+    .page-wrapper {
+        flex-direction: column; /* Колонки друг под другом */
+    }
+
+    .form-column {
+        padding: 25px 30px;
+        order: 1; /* Форма идет первой */
+        min-height: auto; /* Убираем мин. высоту */
+    }
+
+    .info-column {
+        order: 2; /* Инфо блок идет вторым */
+        min-height: 300px; /* Минимальная высота для инфо блока */
+        padding: 30px;
+        text-align: center;
+        justify-content: flex-start; /* Выравнивание по верху */
+    }
+    .info-column ul { text-align: left; max-width: 400px; margin: 20px auto 0; } /* Центруем список */
+
+    .auth-header {
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+    }
+    .auth-main { align-items: flex-start; padding-top: 0; } /* Убираем центрирование по высоте */
+    .auth-container h1 { font-size: 26px; margin-bottom: 10px; }
+    .info-banner { margin-bottom: 20px; }
+
+}
+
+@media (max-width: 576px) {
+    .form-column { padding: 20px 15px; }
+    .info-column { padding: 25px 15px; min-height: 250px; }
+    .auth-header { flex-direction: column; gap: 15px; border-bottom: none; margin-bottom: 20px;}
+    .header-actions { justify-content: center; width: 100%; }
+    .auth-container h1 { font-size: 22px; }
+    .btn { font-size: 14px; padding: 10px 20px; }
+    .btn-full-width { padding-top: 12px; padding-bottom: 12px;}
+    .form-input { padding: 10px 12px; font-size: 15px; }
+    .input-with-icon .form-input { padding-left: 40px; }
+     .input-with-icon .form-input[type="password"],
+     .input-with-icon .form-input[type="text"] {
+         padding-left: 12px;
+         padding-right: 45px;
+     }
+     .input-with-icon .input-icon { left: 12px; }
+     .input-with-icon .password-toggle { width: 40px; font-size: 16px; }
+}
+
+/* ==================== DARK MODE OVERRIDES ==================== */
+
+body.dark-mode {
+    --text-color: #f0f0f0;
+    --label-color: #f0f0f0;
+    --placeholder-color: #888;
+    --input-border-color: #4f4f4f;
+    --input-focus-border-color: #58c6b4;
+    --input-bg-color: #373737;
+    --info-column-bg: #2c2c2c;
+    --body-bg: #232323;
+    --info-banner-bg: #3a4a48;
+    --info-banner-text: #f0f0f0;
+    --info-column-text: #f0f0f0;
+    --secondary-button-bg: #444;
+    --secondary-button-text: #f0f0f0;
+}
+
+.dark-mode .auth-header {
+    border-bottom-color: #4f4f4f;
+}
+
+.dark-mode .form-input {
+    background-color: var(--input-bg-color);
+    border-color: var(--input-border-color);
+    color: var(--text-color);
+}
+
+.dark-mode .form-input:focus {
+    background-color: #232323; /* Darker on focus */
+    box-shadow: 0 0 0 3px rgba(88, 198, 180, 0.2);
+}
+
+.dark-mode .info-column {
+    background-image: none; /* Removing the light pattern */
+}
+
+.dark-mode .btn-secondary {
+    border-color: #555;
+}
+.dark-mode .btn-secondary:hover {
+    background-color: #555;
+    border-color: #666;
+}

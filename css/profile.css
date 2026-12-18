@@ -1,0 +1,434 @@
+/* --- CSS Переменные (как в personal_account.php) --- */
+:root {
+    --primary-color: #17B198;
+    --primary-color-dark: #13917c;
+    --secondary-color: #4D5766;
+    --light-gray: #f8f9fa;
+    --medium-gray: #e9ecef;
+    --dark-gray: #747D8C;
+    --text-color: #4D5766;
+    --card-bg: #ffffff;
+    --card-border: #EDF0F0;
+    --input-border: #DDE2E8;
+    --input-bg: #F6F7F7;
+    --success-color: #155724;
+    --success-bg: #d4edda;
+    --error-color: #721c24;
+    --error-bg: #f8d7da;
+    --label-color: #4D5766;
+    --link-color: #17B198; /* Цвет ссылок */
+    --info-bg: #e7f7f5; /* Фон для статуса дружбы */
+    --info-text: #0d6b5e;
+}
+
+/* ==================== DARK MODE OVERRIDES ==================== */
+
+body.dark-mode {
+    --light-gray: #2c2c2c;
+    --medium-gray: #4f4f4f;
+    --dark-gray: #a0a0a0;
+    --text-color: #f0f0f0;
+    --card-bg: #373737;
+    --card-border: #4f4f4f;
+    --input-border: #4f4f4f;
+    --input-bg: #2c2c2c;
+    --link-color: #58c6b4;
+    --info-bg: #3a5a55;
+    --info-text: #a8e6d9;
+}
+
+.dark-mode body.profile-view-page-body {
+    background-color: var(--light-gray);
+    color: var(--text-color);
+}
+
+.dark-mode .profile-view-wrapper {
+    background-color: var(--card-bg);
+    border-color: var(--card-border);
+    box-shadow: 0 5px 25px rgba(0,0,0,0.25);
+}
+
+.dark-mode .profile-view-header {
+    border-bottom-color: var(--medium-gray);
+}
+
+.dark-mode .profile-view-display-name,
+.dark-mode .profile-view-section h2 {
+    color: var(--text-color);
+}
+
+.dark-mode .profile-view-username {
+    color: var(--dark-gray);
+}
+
+.dark-mode .profile-view-friend-status {
+    background-color: var(--info-bg);
+    color: var(--info-text);
+}
+.dark-mode .profile-view-friend-status--friends {
+    background-color: #264d2f;
+    color: #a8e6a2;
+}
+
+.dark-mode .profile-view-button {
+    background-color: #4a4a4a;
+    color: var(--text-color);
+    border-color: var(--card-border);
+}
+.dark-mode .profile-view-button:hover {
+    background-color: #5a5a5a;
+    border-color: var(--medium-gray);
+}
+.dark-mode .profile-view-button--primary {
+    background-color: var(--link-color);
+    border-color: var(--link-color);
+    color: #fff;
+}
+.dark-mode .profile-view-button--primary:hover {
+    background-color: #3aa597;
+    border-color: #3aa597;
+}
+
+.dark-mode .profile-view-subject-tag {
+    background-color: #4a4a4a;
+    color: var(--text-color);
+}
+
+.dark-mode .profile-view-achievement-item span {
+    color: var(--text-color);
+}
+
+.dark-mode .profile-toast-message.success { background-color: var(--link-color); }
+.dark-mode .profile-toast-message.error { background-color: #5c3e3e; }
+
+/* --- Общие стили --- */
+body.profile-view-page-body { /* Класс для body */
+    font-family: Arial, sans-serif;
+    background-color: var(--light-gray);
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+ *, *::before, *::after { box-sizing: border-box; }
+
+/* --- Контейнер профиля --- */
+.profile-view-wrapper { /* Используем другой класс, чтобы не конфликтовать с личным кабинетом */
+    max-width: 850px; /* Чуть уже, чем личный кабинет */
+    margin: 40px auto;
+    padding: 35px;
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--card-border);
+}
+
+/* --- Верхняя часть профиля (Аватар, Инфо, Статус, Кнопки) --- */
+.profile-view-header {
+    display: flex;
+    align-items: center; /* Выравнивание по центру по вертикали */
+    gap: 30px;
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--medium-gray);
+    flex-wrap: wrap;
+}
+
+.profile-view-avatar {
+    width: 120px; /* Размер аватара */
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--card-bg);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+}
+
+.profile-view-main-info {
+    flex-grow: 1; /* Занимает доступное место */
+}
+
+.profile-view-display-name {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin: 0 0 2px 0;
+}
+
+.profile-view-username {
+    font-size: 16px;
+    color: var(--dark-gray);
+    margin-bottom: 15px;
+}
+
+/* Статус дружбы и кнопки действий */
+.profile-view-status-actions {
+     /* Стилизуем позже, в зависимости от статуса */
+     margin-top: 10px;
+}
+
+.profile-view-friend-status {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 8px;
+    display: inline-block; /* Чтобы padding работал */
+    margin-right: 10px; /* Отступ до кнопок */
+    background-color: var(--info-bg);
+    color: var(--info-text);
+    vertical-align: middle;
+}
+/* Стиль для статуса "Вы друзья" */
+.profile-view-friend-status--friends {
+    background-color: var(--success-bg);
+    color: var(--success-color);
+}
+
+
+/* --- Кнопки действий --- */
+.profile-view-actions {
+     display: inline-flex; /* Кнопки в строку */
+     gap: 10px;
+     vertical-align: middle;
+}
+.profile-view-button { /* Общий стиль кнопки */
+    display: inline-block;
+    padding: 8px 18px;
+    border: 1px solid;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    line-height: 1.4;
+}
+ /* Стилизация кнопок (по аналогии с friends.php) */
+.profile-view-button--primary { background-color: var(--primary-color); color: white; border-color: var(--primary-color); }
+.profile-view-button--primary:hover { background-color: var(--primary-color-dark); border-color: var(--primary-color-dark); }
+
+.profile-view-button--secondary { background-color: transparent; color: var(--secondary-color); border-color: var(--input-border); }
+.profile-view-button--secondary:hover { background-color: var(--input-bg); border-color: var(--dark-gray); }
+
+.profile-view-button--danger { background-color: transparent; color: var(--error-color); border-color: var(--error-bg); }
+.profile-view-button--danger:hover { background-color: var(--error-bg); border-color: var(--error-color); }
+
+.profile-view-button--accept { background-color: transparent; color: var(--primary-color); border-color: var(--medium-gray); }
+.profile-view-button--accept:hover { background-color: var(--primary-color); color: white; border-color: var(--primary-color); }
+
+.profile-view-button--reject { background-color: transparent; color: var(--error-color); border-color: var(--medium-gray); }
+.profile-view-button--reject:hover { background-color: var(--error-bg); color: var(--error-color); border-color: var(--error-color); }
+
+
+/* --- Секции "Предметы" и "Достижения" --- */
+.profile-view-section {
+    /* Добавляем margin: auto для горизонтального центрирования */
+    max-width: 680px; /* Ограничиваем максимальную ширину секции */
+    margin-left: auto;
+    margin-right: auto;
+    /* Убедимся, что фона нет (хотя его и не было) */
+    background-color: transparent; /* Явно указываем прозрачный фон */
+}
+.profile-view-section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin: 0 0 20px 0; /* Увеличим отступ под заголовком */
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--medium-gray);
+    /* Заголовок внутри секции оставим по левому краю или центру?
+       Оставим по левому краю для лучшей читаемости списка */
+    /* text-align: center; */
+}
+
+/* --- Теги предметов --- */
+.profile-view-subjects {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    /* Центрируем сами теги внутри блока, если нужно */
+    /* justify-content: center; */
+}
+.profile-view-subject-tag {
+    background-color: var(--medium-gray);
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 14px;
+    color: var(--secondary-color);
+}
+
+/* --- Сетка достижений (как в личном кабинете) --- */
+.profile-view-achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 15px;
+    justify-items: center;
+    padding-top: 5px; /* Небольшой отступ от заголовка */
+}
+.profile-view-achievement-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.profile-view-achievement-item img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    margin-bottom: 6px;
+    cursor: help;
+     transition: transform 0.2s ease;
+}
+ .profile-view-achievement-item img:hover { transform: scale(1.1); }
+.profile-view-achievement-item span {
+     font-size: 12px;
+     color: var(--dark-gray);
+     display: block;
+     max-width: 90px;
+}
+
+/* Сообщение, если нет предметов или достижений */
+.profile-view-empty-message {
+     color: var(--dark-gray);
+     font-style: italic;
+     font-size: 15px;
+}
+
+/* Фикс для фона секций, если он где-то переопределяется */
+.profile-view-page-body section {
+    background-color: transparent !important;
+}
+
+/* --- Всплывающее сообщение для Vue --- */
+.profile-toast-message {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 600;
+    z-index: 2000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    opacity: 0;
+    transition: opacity 0.3s, top 0.3s;
+}
+.profile-toast-message.success { background-color: var(--primary-color); }
+.profile-toast-message.error { background-color: var(--error-color); }
+.profile-toast-message:not(:empty) {
+    opacity: 1;
+    top: 100px;
+}
+
+/* ================== Адаптивность ================== */
+@media (max-width: 768px) {
+    .profile-view-wrapper {
+        padding: 25px;
+        margin: 20px; /* Уменьшаем отступы для всего блока */
+    }
+    
+    .profile-view-header {
+        flex-direction: column; /* Все элементы в колонку */
+        align-items: center;   /* Выравниваем по центру */
+        text-align: center;
+        gap: 15px;
+    }
+
+    .profile-view-avatar {
+        width: 100px;
+        height: 100px;
+    }
+
+    .profile-view-display-name {
+        font-size: 24px;
+    }
+
+    .profile-view-username {
+        margin-bottom: 20px; /* Больше отступ до кнопок */
+    }
+
+    .profile-view-status-actions {
+        /* Делаем блок кнопок и статуса на всю ширину для центрирования */
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .profile-view-friend-status {
+        margin-right: 0; /* Убираем отступ, так как элементы теперь в колонке */
+    }
+
+    .profile-view-actions {
+        flex-wrap: wrap; /* Разрешаем перенос кнопок */
+        justify-content: center;
+    }
+
+    .profile-view-section {
+        max-width: 100%; /* Снимаем ограничение ширины для секций */
+    }
+
+    .profile-view-section h2 {
+        text-align: center;
+        font-size: 18px;
+    }
+
+    .profile-view-subjects {
+        justify-content: center; /* Центрируем теги */
+    }
+
+    .profile-view-achievements-grid {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-view-wrapper {
+        padding: 20px 15px;
+        margin: 10px;
+    }
+
+    .profile-view-avatar {
+        width: 80px;
+        height: 80px;
+    }
+
+    .profile-view-display-name {
+        font-size: 20px;
+    }
+
+    .profile-view-username {
+        font-size: 14px;
+    }
+
+    .profile-view-button {
+        width: 100%; /* Кнопки на всю ширину */
+        padding: 12px;
+    }
+    
+    .profile-view-actions {
+        flex-direction: column; /* Кнопки друг под другом */
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .profile-view-achievements-grid {
+        grid-template-columns: repeat(auto-fill, minmax(65px, 1fr));
+        gap: 10px;
+    }
+    
+    .profile-view-achievement-item img {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .profile-view-achievement-item span {
+        font-size: 11px;
+    }
+}
+

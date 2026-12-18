@@ -1,0 +1,467 @@
+/* css/zadaniya.css */
+/* Стили, специфичные для страницы с заданиями (предметами) */
+
+/* --- Переменные (дублируются для изоляции, можно вынести в :root глобального CSS) --- */
+:root {
+    --lesson-primary-color: #17B198;
+    --lesson-primary-dark: #13917c;
+    --lesson-secondary-color: #4D5766;
+    --lesson-light-gray: #f8f9fa;
+    --lesson-medium-gray: #e9ecef;
+    --lesson-dark-gray: #747D8C;
+    --lesson-text-color: #4D5766;
+    --lesson-card-bg: #ffffff;
+    --lesson-card-border: #EDF0F0;
+    --lesson-input-border: #DDE2E8;
+    --lesson-input-bg: #F6F7F7;
+    --lesson-link-color: #17B198;
+    --lesson-error-color: #721c24;
+    --lesson-error-bg: #f8d7da;
+    --lesson-error-border: #f5c6cb;
+}
+
+/* ==================== DARK MODE OVERRIDES ==================== */
+
+body.dark-mode {
+    --lesson-light-gray: #2c2c2c;
+    --lesson-medium-gray: #4f4f4f;
+    --lesson-dark-gray: #a0a0a0;
+    --lesson-text-color: #f0f0f0;
+    --lesson-card-bg: #373737;
+    --lesson-card-border: #4f4f4f;
+    --lesson-input-border: #4f4f4f;
+    --lesson-input-bg: #2c2c2c;
+    --lesson-link-color: #58c6b4;
+}
+
+.dark-mode #zadaniya-content {
+    color: var(--lesson-text-color) !important;
+}
+
+.dark-mode #zadaniya-content h1 {
+    color: var(--lesson-text-color) !important;
+    border-bottom-color: var(--lesson-medium-gray) !important;
+}
+
+.dark-mode .lesson-search-bar input[type="text"]#lessonSearchInput {
+    background-color: var(--lesson-card-bg);
+    border-color: var(--lesson-card-border);
+    color: var(--lesson-text-color);
+}
+.dark-mode .lesson-search-bar input[type="text"]#lessonSearchInput:focus {
+    border-color: var(--lesson-link-color);
+    box-shadow: 0 0 0 3px rgba(88,198,180,0.3);
+}
+
+.dark-mode .lesson-search-bar button#lessonSearchButton {
+    background-color: var(--lesson-link-color);
+}
+.dark-mode .lesson-search-bar button#lessonSearchButton:hover {
+    background-color: #3aa597;
+}
+
+.dark-mode .search-results__item {
+    background-color: var(--lesson-card-bg);
+    border-color: var(--lesson-card-border);
+}
+
+.dark-mode .search-results__title {
+    color: var(--lesson-text-color);
+}
+
+.dark-mode .search-results__subject {
+    color: var(--lesson-dark-gray);
+}
+
+.dark-mode .search-results__link::after {
+    color: var(--lesson-link-color);
+}
+
+.dark-mode .search-results__message {
+    background-color: var(--lesson-input-bg);
+    color: var(--lesson-dark-gray);
+    border-color: var(--lesson-card-border);
+}
+
+.dark-mode .subjects-grid .subject-card {
+    background-color: var(--lesson-card-bg);
+    border-color: var(--lesson-card-border);
+    box-shadow: none;
+}
+.dark-mode .subjects-grid .subject-card:hover {
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    border-color: var(--lesson-card-border);
+}
+
+.dark-mode .subject-card__title {
+    color: var(--lesson-text-color);
+}
+.dark-mode .subject-card__description {
+    color: var(--lesson-dark-gray);
+}
+
+/* --- Стили, применяемые ТОЛЬКО внутри #zadaniya-content --- */
+#zadaniya-content {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px 30px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif !important;
+    color: var(--lesson-text-color) !important;
+    line-height: 1.6 !important;
+    background-color: transparent !important;
+    position: relative;
+    bottom: 30px;
+}
+
+/* Агрессивный сброс ТОЛЬКО для элементов внутри #zadaniya-content */
+/* Исключаем блок поиска и его элементы из сброса с помощью :not() */
+#zadaniya-content *:not(.lesson-search-bar):not(.lesson-search-bar *):not(.search-results-container):not(.search-results-container *),
+#zadaniya-content *::before:not(.lesson-search-bar *):not(.search-results-container *),
+#zadaniya-content *::after:not(.lesson-search-bar *):not(.search-results-container *)
+{
+   box-sizing: border-box !important;
+   margin: 0;
+   padding: 0;
+   border: 0;
+   font-size: 100%;
+   font: inherit;
+   vertical-align: baseline;
+   background: transparent;
+   color: inherit;
+   line-height: inherit;
+}
+
+#zadaniya-content article, #zadaniya-content aside, #zadaniya-content details,
+#zadaniya-content figcaption, #zadaniya-content figure, #zadaniya-content footer,
+#zadaniya-content header, #zadaniya-content hgroup, #zadaniya-content menu,
+#zadaniya-content nav, #zadaniya-content section {
+   display: block;
+}
+
+#zadaniya-content ol, #zadaniya-content ul:not(.search-results__list) { list-style: none; } /* Исключаем список результатов */
+#zadaniya-content a:not(.search-results__link) { text-decoration: none; color: inherit; } /* Исключаем ссылки результатов */
+
+
+/* --- Заголовок --- */
+#zadaniya-content h1 {
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    color: var(--lesson-secondary-color) !important;
+    margin: 0 0 35px 0 !important;
+    padding: 0 0 15px 0 !important;
+    border-bottom: 1px solid var(--lesson-medium-gray) !important;
+    text-align: center !important;
+    line-height: 1.3 !important;
+}
+
+/* --- СТИЛИ ДЛЯ ПОИСКА И РЕЗУЛЬТАТОВ (уже изолированы классами) --- */
+.lesson-search-bar {
+    display: flex;
+    gap: 10px;
+    margin: 0 auto 35px auto;
+    padding: 0;
+    max-width: 600px;
+    border: none;
+    background: none;
+}
+.lesson-search-bar input[type="text"]#lessonSearchInput {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: 1px solid var(--lesson-input-border);
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: var(--lesson-card-bg);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    color: var(--lesson-text-color);
+    line-height: 1.5;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+.lesson-search-bar input[type="text"]#lessonSearchInput:focus {
+    outline: none;
+    border-color: var(--lesson-primary-color);
+    box-shadow: 0 0 0 3px rgba(23, 177, 152, 0.15);
+}
+.lesson-search-bar button#lessonSearchButton {
+    padding: 10px 20px;
+    background-color: var(--lesson-primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+.lesson-search-bar button#lessonSearchButton:hover {
+    background-color: var(--lesson-primary-dark);
+}
+
+/* Контейнер результатов поиска */
+ .search-results-container {
+    margin: 0 auto 30px auto;
+    border-radius: 10px;
+    display: none;
+    max-width: 800px;
+    padding: 0;
+    border: none;
+    background: none;
+}
+ .search-results__list { list-style: none; padding: 0; margin: 0; }
+ .search-results__item {
+    background-color: var(--lesson-card-bg);
+    border: 1px solid var(--lesson-card-border);
+    border-radius: 10px;
+    margin: 0 0 15px 0;
+    display: flex;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    padding: 0;
+}
+  .search-results__item:hover {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.07);
+    border-color: var(--lesson-medium-gray);
+ }
+ .search-results__link {
+    flex-grow: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: var(--lesson-text-color);
+    border-radius: 10px;
+    gap: 15px;
+    margin: 0;
+    border: none;
+    background: none;
+}
+.search-results__link:hover { background-color: transparent; text-decoration: none; }
+.search-results__text-content { flex-grow: 1; margin: 0; padding: 0; border: none;}
+.search-results__title {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--lesson-secondary-color);
+    display: block;
+    margin: 0 0 2px 0;
+    padding: 0;
+    border: none;
+    line-height: 1.4;
+}
+.search-results__subject {
+    font-size: 13px;
+    color: var(--lesson-dark-gray);
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+  .search-results__link::after {
+      content: '→';
+      font-size: 22px;
+      font-weight: bold;
+      color: var(--lesson-primary-color);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+  }
+   .search-results__item:hover .search-results__link::after { transform: translateX(5px); }
+.search-results__message {
+    text-align: center;
+    color: var(--lesson-dark-gray);
+    font-size: 15px;
+    margin: 0;
+    padding: 25px;
+    background-color: var(--lesson-input-bg);
+    border-radius: 10px;
+    border: 1px solid var(--lesson-card-border);
+    line-height: 1.6;
+}
+.search-results__message--error {
+    color: var(--lesson-error-color);
+    font-weight: bold;
+    background-color: var(--lesson-error-bg);
+    border-color: var(--lesson-error-border);
+}
+
+
+/* --- Сетка предметов (изолированные стили) --- */
+#zadaniya-content .subjects-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+    gap: 80px !important;
+    margin: 10px 0 0 0 !important;
+    padding: 0 !important;
+    justify-content: center !important;
+}
+#zadaniya-content .subject-card {
+    display: flex !important;
+    flex-direction: column !important;
+    background-color: var(--lesson-card-bg) !important;
+    border-radius: 16px !important;
+    border: 1px solid var(--lesson-card-border) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07) !important;
+    text-decoration: none !important;
+    color: var(--lesson-text-color) !important;
+    overflow: hidden !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    position: relative !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 250px !important;
+    min-width: 100%  !important;
+}
+#zadaniya-content .subject-card:hover {
+    transform: translateY(-6px) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+}
+#zadaniya-content .subject-card__image-wrapper {
+    width: 100% !important;
+    height: 160px !important;
+    overflow: hidden !important;
+    flex-shrink: 0 !important;
+    aspect-ratio: unset !important;
+    border-radius: 0 !important;
+    margin: 0 !important; padding: 0 !important; border: none !important;
+}
+#zadaniya-content .subject-card__image {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+     margin: 0 !important; padding: 0 !important; border: none !important; border-radius: 0 !important;
+}
+#zadaniya-content .subject-card__content {
+    padding: 20px 25px 25px 25px !important;
+    flex-grow: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: none !important;
+}
+#zadaniya-content .subject-card__title {
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    margin: 0 0 10px 0 !important;
+    color: #9f9f9f !important;
+    line-height: 1.3 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+#zadaniya-content .subject-card__description {
+    font-size: 14px !important;
+    color: var(--lesson-dark-gray) !important;
+    line-height: 1.5 !important;
+    margin: 6px 0px -30px 0 !important;
+    flex-grow: 1 !important;
+    display: -webkit-box !important;
+     -webkit-line-clamp: 3 !important;
+     -webkit-box-orient: vertical !important;
+     overflow: hidden !important;
+     text-overflow: ellipsis !important;
+     min-height: calc(1.5em * 3) !important;
+     padding: 0 !important; border: none !important;
+}
+#zadaniya-content .subject-card__progress { margin: 15px 0 0 0 !important; padding: 0 !important; border: none !important;}
+#zadaniya-content .progress-bar-container {
+    width: 100% !important;
+    height: 8px !important;
+    background-color: var(--lesson-medium-gray) !important;
+    border-radius: 4px !important;
+    overflow: hidden !important;
+    margin: 0 0 8px 0 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+#zadaniya-content .progress-bar {
+    height: 100% !important;
+    background-color: var(--lesson-primary-color) !important;
+    border-radius: 4px !important;
+    transition: width 0.5s ease !important;
+    margin: 0 !important; padding: 0 !important; border: none !important;
+}
+#zadaniya-content .progress-text {
+    font-size: 12px !important;
+    color: var(--lesson-dark-gray) !important;
+    text-align: right !important;
+    display: block !important;
+     margin: 0 !important; padding: 0 !important; border: none !important;
+}
+
+/* Сообщения об ошибках внутри #zadaniya-content */
+#zadaniya-content .zadaniya-error-message,
+#zadaniya-content .zadaniya-no-subjects-message {
+    background-color: var(--lesson-error-bg) !important;
+    color: var(--lesson-error-color) !important;
+    padding: 15px 20px !important;
+    border-radius: 8px !important;
+    margin: 20px 0 !important;
+    border: 1px solid var(--lesson-error-border) !important;
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+    text-align: left !important;
+}
+ #zadaniya-content .zadaniya-no-subjects-message {
+    background-color: var(--lesson-medium-gray) !important;
+    color: var(--lesson-dark-gray) !important;
+    border-color: var(--lesson-input-border) !important;
+    text-align: center !important;
+ }
+
+.svg-oblako {
+    display: flex;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    bottom: 90px;
+}
+
+/* --- Адаптивность (префикс #zadaniya-content добавлен там, где нужно) --- */
+ @media (max-width: 768px) {
+     #zadaniya-content {
+        padding: 15px 20px !important;
+        margin-top: 20px !important;
+        margin-bottom: 20px !important;
+     }
+     #zadaniya-content h1 {
+        font-size: 24px !important;
+        margin-bottom: 25px !important;
+     }
+     #zadaniya-content .subjects-grid {
+        grid-template-columns: 1fr !important; /* Одна колонка */
+        gap: 20px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    #zadaniya-content {
+        padding: 10px 15px !important;
+    }
+    #zadaniya-content h1 {
+        font-size: 22px !important;
+        margin-bottom: 20px !important;
+    }
+    .lesson-search-bar {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+/* ---- Информационный блок о сертификатах (zadaniya) ---- */
+.zadaniya-certificate-info {
+    background-color: #E8F8F5;
+    border: 1px solid #17B198;
+    color: #155724;
+    padding: 15px 20px;
+    border-radius: 8px;
+    max-width: 800px;
+    margin: 0 auto 30px auto;
+    font-size: 16px;
+    line-height: 1.5;
+    text-align: center;
+} 
